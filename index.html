@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ひらめき数学メーカー — MOCK</title>
+<link rel="icon" href="favicon-32.png">
+<style>
+:root{
+  --bg:#f4f4f1; --card:#ffffff; --ink:#111318; --sub:#8a8f98; --line:#ececea;
+  --blue:#0066ff; --blue-soft:#e8f1ff; --green:#16b364; --green-soft:#e6f7ee;
+  --orange:#ff7a1a; --pink:#ff4d7e; --violet:#7c5cff;
+  --r:20px; --g:12px;
+  --shadow:0 1px 2px rgba(16,18,24,.04),0 8px 24px rgba(16,18,24,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+  font-size:16px;line-height:1.55;padding:0 0 calc(122px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 0}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:active{transform:scale(.975)}
+button{transition:transform .12s ease}
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;gap:10px;padding:6px 2px 14px}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--blue);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:19px;box-shadow:0 6px 16px rgba(0,102,255,.35)}
+.top h1{font-size:17px;margin:0;letter-spacing:.01em}
+.top p{margin:0;font-size:11.5px;color:var(--sub);font-weight:600;letter-spacing:.08em}
+.mock-badge{margin-left:auto;background:var(--ink);color:#fff;font-size:10.5px;font-weight:800;
+  letter-spacing:.14em;padding:5px 10px;border-radius:999px}
+/* ---------- bento ---------- */
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);
+  padding:18px;min-width:0}
+.span2{grid-column:span 2}
+.label{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--sub);
+  display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.label .step{background:var(--blue);color:#fff;border-radius:7px;padding:2px 7px;
+  letter-spacing:.06em;font-size:10.5px}
+.label .done{margin-left:auto;color:var(--green);letter-spacing:.02em;font-size:12px;
+  opacity:0;transform:scale(.6);transition:.25s cubic-bezier(.34,1.56,.64,1)}
+.label .done.on{opacity:1;transform:scale(1)}
+/* hero */
+.hero{background:linear-gradient(135deg,#0a2a6b,#0066ff 58%,#2f9bff);color:#fff;
+  position:relative;overflow:hidden;padding:22px}
+.hero::after{content:"∑ π √ ∞ ÷ ×";position:absolute;right:-6px;bottom:-26px;
+  font-size:64px;font-weight:800;letter-spacing:.1em;color:rgba(255,255,255,.13);
+  white-space:nowrap;pointer-events:none}
+.hero .label{color:rgba(255,255,255,.75)}
+.hero h2{margin:0 0 6px;font-size:clamp(22px,6.4vw,27px);line-height:1.25;font-weight:800;letter-spacing:-.01em}
+.hero p{margin:0;font-size:13.5px;color:rgba(255,255,255,.85);max-width:19em}
+.hero-stats{display:flex;gap:26px;margin-top:18px;position:relative;z-index:1}
+.hstat b{display:block;font-size:30px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.hstat span{font-size:11px;font-weight:700;letter-spacing:.1em;color:rgba(255,255,255,.75)}
+/* type cards */
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.type{border:2px solid var(--line);border-radius:16px;padding:14px 8px 12px;text-align:center;
+  position:relative;transition:border-color .18s,background .18s;background:#fff}
+.type .ic{font-size:24px;display:block;line-height:1.2}
+.type b{display:block;font-size:12.5px;word-break:keep-all;margin-top:5px;line-height:1.3}
+.type span{display:block;font-size:10.5px;color:var(--sub);font-weight:600;margin-top:2px;line-height:1.35}
+.type .check{position:absolute;top:7px;right:7px;width:19px;height:19px;border-radius:50%;
+  background:var(--blue);color:#fff;font-size:11px;display:grid;place-items:center;
+  transform:scale(0);transition:transform .25s cubic-bezier(.34,1.8,.64,1)}
+.type.sel{border-color:var(--blue);background:var(--blue-soft)}
+.type.sel .check{transform:scale(1)}
+/* unit carousel */
+.units{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;
+  margin:0 -18px;padding:2px 18px 8px;scrollbar-width:none}
+.units::-webkit-scrollbar{display:none}
+.unit{flex:0 0 auto;scroll-snap-align:start;border:2px solid var(--line);background:#fff;
+  border-radius:999px;padding:10px 16px;font-size:14px;font-weight:700;white-space:nowrap;
+  transition:border-color .18s,background .18s,color .18s}
+.unit small{display:block;font-size:10px;color:var(--sub);font-weight:700;letter-spacing:.08em}
+.unit.sel{border-color:var(--blue);background:var(--blue);color:#fff}
+.unit.sel small{color:rgba(255,255,255,.8)}
+.hint{font-size:12.5px;color:var(--sub);margin:2px 0 0;min-height:1.4em}
+/* count stepper */
+.big-num{display:flex;align-items:center;justify-content:space-between}
+.roll{display:inline-block;vertical-align:bottom;font-size:46px;font-weight:800;line-height:1;letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;height:46px;overflow:hidden}
+.roll .col{display:inline-block;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.roll .col i{display:block;height:46px;font-style:normal}
+.roll-unit{font-size:15px;font-weight:800;color:var(--sub);margin-left:4px}
+.stepper{display:flex;flex-direction:column;gap:8px}
+.stepper button{width:42px;height:42px;border-radius:14px;background:var(--bg);
+  font-size:22px;font-weight:800;display:grid;place-items:center}
+.stepper button:active{background:var(--blue-soft);color:var(--blue)}
+.seg{display:flex;background:var(--bg);border-radius:999px;padding:4px;position:relative;margin-top:14px}
+.seg button{flex:1;padding:9px 0;white-space:nowrap;font-size:13px;border-radius:999px;font-weight:800;font-size:14px;
+  color:var(--sub);position:relative;z-index:1;transition:color .2s}
+.seg button.sel{color:#fff}
+.seg .thumb{position:absolute;top:4px;bottom:4px;border-radius:999px;background:var(--ink);
+  transition:left .3s cubic-bezier(.22,1,.36,1),width .3s cubic-bezier(.22,1,.36,1)}
+.count-note{font-size:12px;color:var(--sub);font-weight:700;margin-top:10px;text-align:center}
+/* side stat card */
+.stat-card{display:flex;flex-direction:column;justify-content:space-between}
+.stat-card .big{font-size:40px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.stat-card .big em{font-style:normal;color:var(--blue)}
+.stat-card p{margin:6px 0 0;font-size:12.5px;color:var(--sub);font-weight:600}
+.meter{height:8px;border-radius:99px;background:var(--bg);margin-top:14px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green),#3ddc84);
+  width:20%;transition:width .5s cubic-bezier(.22,1,.36,1)}
+/* request */
+textarea{width:100%;border:2px solid var(--line);border-radius:14px;padding:13px 14px;
+  font:inherit;font-size:16px;resize:none;outline:none;transition:border-color .18s;background:#fff}
+textarea:focus{border-color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:2px dashed #d8d8d2;border-radius:999px;padding:8px 13px;font-size:13px;
+  font-weight:700;color:#555a63;transition:.18s;background:#fff}
+.chip.on{border:2px solid var(--blue);background:var(--blue-soft);color:var(--blue)}
+/* exclude */
+.excl-head{display:flex;align-items:center}
+.excl-head .n{margin-left:auto;background:var(--bg);border-radius:999px;padding:3px 11px;
+  font-weight:800;font-size:13px;font-variant-numeric:tabular-nums}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tag{max-width:100%;overflow-wrap:anywhere;background:#fff1f4;color:#d81b60;border-radius:999px;padding:7px 8px 7px 13px;
+  font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;
+  animation:pop .25s cubic-bezier(.34,1.56,.64,1)}
+.tag button{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:rgba(216,27,96,.14);
+  display:grid;place-items:center;font-size:11px;color:#d81b60}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.excl-row{display:flex;gap:8px}
+.excl-row input{flex:1;min-width:0;border:2px solid var(--line);border-radius:14px;
+  padding:11px 14px;font:inherit;font-size:16px;outline:none}
+.excl-row input:focus{border-color:var(--blue)}
+.add-btn{background:var(--ink);color:#fff;border-radius:14px;padding:0 18px;font-weight:800;flex:0 0 auto}
+/* pdf toggle */
+.pdf-card{display:flex;align-items:center;gap:14px}
+.pdf-card .ic{width:46px;height:46px;border-radius:14px;background:#fff1e6;color:var(--orange);
+  display:grid;place-items:center;font-size:13px;letter-spacing:.04em;font-weight:800;flex:0 0 auto}
+.pdf-card b{display:block;font-size:15px}
+.pdf-card span{font-size:12.5px;color:var(--sub);font-weight:600}
+.toggle{margin-left:auto;width:56px;height:34px;border-radius:999px;background:#e3e3de;
+  position:relative;flex:0 0 auto;transition:background .25s}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;
+  border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);
+  transition:left .25s cubic-bezier(.34,1.4,.64,1)}
+.toggle.on{background:var(--green)}
+.toggle.on::after{left:25px}
+/* generate bar */
+.genbar{position:fixed;left:0;right:0;bottom:0;z-index:40;
+  padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(transparent,rgba(244,244,241,.92) 32%)}
+.genbar-in{max-width:560px;margin:0 auto;display:flex;gap:10px}
+.gen{flex:1;white-space:nowrap;font-size:clamp(15px,4.2vw,17px);background:var(--blue);color:#fff;border-radius:18px;padding:17px 10px;
+  font-size:17px;font-weight:800;box-shadow:0 12px 28px rgba(0,102,255,.38);
+  display:flex;align-items:center;justify-content:center;gap:9px}
+.gen:disabled{opacity:.55;box-shadow:none}
+.gen .cnt{background:rgba(255,255,255,.22);border-radius:999px;padding:1px 11px;
+  font-variant-numeric:tabular-nums}
+.pdf-btn{flex-shrink:0;white-space:nowrap;background:var(--ink);color:#fff;border-radius:18px;padding:0 20px;font-weight:800;
+  display:none;align-items:center;gap:7px}
+.pdf-btn.show{display:flex}
+/* generating */
+.genning{display:none;margin-top:var(--g)}
+.genning.show{display:block}
+.think{display:flex;align-items:center;gap:12px}
+.spinner{width:26px;height:26px;border-radius:50%;flex:0 0 auto;
+  border:3.5px solid var(--blue-soft);border-top-color:var(--blue);
+  animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.think b{font-size:15.5px}
+.think span{display:block;font-size:12.5px;color:var(--sub);font-weight:600}
+.progress{height:8px;background:var(--bg);border-radius:99px;margin-top:16px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--blue),#2f9bff);transition:width .5s ease}
+.phases{display:flex;gap:6px;margin-top:12px}
+.phase{flex:1;text-align:center;font-size:11px;font-weight:800;color:#c4c7cc;
+  padding:7px 0;border-radius:9px;background:var(--bg);transition:.3s}
+.phase.on{background:var(--blue-soft);color:var(--blue)}
+.phase.fin{background:var(--green-soft);color:var(--green)}
+/* results */
+.results{margin-top:22px;display:none}
+.results.show{display:block}
+.res-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:0 2px 12px}
+.res-head h3{margin:0;font-size:20px;white-space:nowrap;flex-shrink:0;font-weight:800}
+.res-head span{font-size:12.5px;min-width:0;color:var(--sub);font-weight:700}
+.res-head .sel-n{margin-left:auto;background:var(--blue);color:#fff;border-radius:999px;
+  padding:4px 13px;font-weight:800;font-size:13px;white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums}
+.q{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;
+  margin-bottom:var(--g);border:2px solid transparent;transition:border-color .2s;
+  animation:rise .5s cubic-bezier(.22,1,.36,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.q.picked{border-color:var(--blue)}
+.q-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.q-no{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.q-no small{font-size:11px;color:var(--sub);letter-spacing:.14em;display:block;font-weight:800}
+.q-cat{background:var(--blue-soft);color:var(--blue);font-size:11.5px;font-weight:800;
+  border-radius:999px;padding:4px 11px}
+.pick{margin-left:auto;width:32px;height:32px;border-radius:50%;border:2.5px solid #dcdcd6;
+  display:grid;place-items:center;color:#fff;font-size:15px;transition:.2s;flex:0 0 auto}
+.q.picked .pick{background:var(--blue);border-color:var(--blue)}
+.q-text{font-size:16.5px;font-weight:600;margin:0}
+.q-actions{display:flex;gap:8px;margin-top:14px}
+.q-actions button{flex:1;background:var(--bg);border-radius:12px;padding:11px 0;
+  font-weight:800;font-size:13.5px}
+.q-actions .ans-btn{background:var(--ink);color:#fff}
+.answer{display:none;margin-top:14px;background:var(--green-soft);border-radius:14px;padding:14px}
+.answer.show{display:block;animation:pop .3s}
+.answer b{color:var(--green);font-size:12px;letter-spacing:.12em}
+.answer .a{font-size:19px;font-weight:800;margin:2px 0 6px}
+.answer p{margin:0;font-size:13.5px;color:#3c434d}
+.foot{padding:26px 4px 6px;text-align:center;font-size:11.5px;color:var(--sub);font-weight:600}
+/* toasts (Sonner風) */
+.toasts{position:fixed;left:0;right:0;bottom:calc(96px + env(safe-area-inset-bottom));
+  z-index:60;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.toast{background:var(--ink);color:#fff;border-radius:14px;padding:12px 18px;font-size:14px;
+  font-weight:700;box-shadow:0 14px 34px rgba(0,0,0,.28);display:flex;gap:9px;align-items:center;
+  max-width:calc(100vw - 32px);animation:toast-in .45s cubic-bezier(.22,1.4,.36,1)}
+.toast.out{animation:toast-out .3s forwards}
+.toast .t-ic{color:#3ddc84;font-weight:800}
+@keyframes toast-in{from{opacity:0;transform:translateY(22px) scale(.94)}}
+@keyframes toast-out{to{opacity:0;transform:translateY(14px) scale(.95)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">∑</div>
+    <div><h1>ひらめき数学メーカー</h1><p>PRINT-URA PUZZLE MAKER</p></div>
+    <span class="mock-badge">MOCK</span>
+  </header>
+
+  <div class="bento">
+    <!-- hero -->
+    <section class="card hero span2">
+      <p class="label">プリント裏のひらめき問題</p>
+      <h2>3ステップで、<br>今日のプリントが完成。</h2>
+      <p>タイプと単元を選んで、問題数を決めるだけ。あとはAIが考案＆検算します。</p>
+      <div class="hero-stats">
+        <div class="hstat"><b id="heroCount">5</b><span>問題数</span></div>
+        <div class="hstat"><b id="heroType">計算</b><span>タイプ</span></div>
+        <div class="hstat"><b>B5</b><span>PDFサイズ</span></div>
+      </div>
+    </section>
+
+    <!-- STEP1 -->
+    <section class="card span2">
+      <p class="label"><span class="step">STEP 1</span>出題タイプ<span class="done on" id="done1">✓</span></p>
+      <div class="types" role="radiogroup" aria-label="出題タイプ">
+        <button class="type sel" data-type="calculation"><span class="check">✓</span>
+          <span class="ic">🧮</span><b>計算トレーニング</b><span>数式のみの反復演習</span></button>
+        <button class="type" data-type="word"><span class="check">✓</span>
+          <span class="ic">💡</span><b>思考力・文章</b><span>ひらめき・応用問題</span></button>
+        <button class="type" data-type="mixed"><span class="check">✓</span>
+          <span class="ic">🎲</span><b>ミックス</b><span>おまかせ出題</span></button>
+      </div>
+    </section>
+
+    <!-- STEP2 -->
+    <section class="card span2">
+      <p class="label"><span class="step">STEP 2</span><span id="unitLabel">出題する単元（計算）</span><span class="done on" id="done2">✓</span></p>
+      <div class="units" id="units"></div>
+      <p class="hint" id="unitHint"></p>
+    </section>
+
+    <!-- STEP3 count -->
+    <section class="card">
+      <p class="label"><span class="step">STEP 3</span>問題数</p>
+      <div class="big-num">
+        <div><span class="roll" id="roll"></span><span class="roll-unit">問</span></div>
+        <div class="stepper">
+          <button id="plus" aria-label="増やす">＋</button>
+          <button id="minus" aria-label="減らす">−</button>
+        </div>
+      </div>
+      <div class="seg" id="seg">
+        <span class="thumb" id="thumb"></span>
+        <button data-n="3">3問</button><button data-n="5" class="sel">5問</button><button data-n="10">10問</button>
+      </div>
+      <p class="count-note" id="countNote">おすすめ・小テスト</p>
+    </section>
+
+    <!-- stat -->
+    <section class="card stat-card">
+      <p class="label">仕上がりイメージ</p>
+      <div>
+        <div class="big"><em id="statMin">10</em>分</div>
+        <p id="statText">解く目安時間（1問2分換算）</p>
+        <div class="meter"><i id="meterFill"></i></div>
+      </div>
+    </section>
+
+    <!-- request -->
+    <section class="card span2">
+      <p class="label">リクエスト<span class="done" id="doneReq">✓</span></p>
+      <textarea id="req" rows="2" placeholder="例：部活や学校行事の話題で、優しめに"></textarea>
+      <div class="chips" id="chips">
+        <button class="chip" data-add="部活や学校行事の話題で">＋部活・学校行事</button>
+        <button class="chip" data-add="お菓子や買い物の話題で">＋お菓子・買い物</button>
+        <button class="chip" data-add="中1でも解ける優しめな難易度で">＋優しめ</button>
+        <button class="chip" data-add="図を使わず文章だけで状況が浮かぶ問題で">＋図なし・文章のみ</button>
+        <button class="chip" data-add="直感と答えがズレて驚く問題で">＋意外なオチ</button>
+      </div>
+    </section>
+
+    <!-- exclude -->
+    <section class="card span2">
+      <div class="excl-head">
+        <p class="label" style="margin:0">🚫 除外ネタの管理</p>
+        <span class="n" id="exclN">0 件</span>
+      </div>
+      <p class="hint" style="margin:8px 0 12px">過去に出したネタを入れると、次回から除外されます。</p>
+      <div class="tags" id="tags"></div>
+      <div class="excl-row">
+        <input id="exclInput" placeholder="除外したい過去ネタを入力" enterkeyhint="done">
+        <button class="add-btn" id="exclAdd">追加</button>
+      </div>
+    </section>
+
+    <!-- pdf -->
+    <section class="card span2 pdf-card">
+      <div class="ic">PDF</div>
+      <div><b>解答ページも入れる</b><span>問題ページのあとに解答・解説ページを追加</span></div>
+      <button class="toggle on" id="pdfToggle" role="switch" aria-checked="true" aria-label="解答ページも入れる"></button>
+    </section>
+  </div>
+
+  <!-- generating -->
+  <section class="card genning" id="genning">
+    <div class="think">
+      <div class="spinner"></div>
+      <div><b id="thinkTitle">ひらめき問題を考案＆検算中…</b>
+      <span id="thinkSub">みほさんのGeminiで考え中（生成中は画面を閉じずにお待ちください）</span></div>
+    </div>
+    <div class="progress"><i id="progFill"></i></div>
+    <div class="phases">
+      <span class="phase" id="ph0">考案</span><span class="phase" id="ph1">検算</span>
+      <span class="phase" id="ph2">解説づくり</span><span class="phase" id="ph3">完成</span>
+    </div>
+  </section>
+
+  <!-- results -->
+  <section class="results" id="results">
+    <div class="res-head">
+      <h3>できあがり</h3><span id="resMeta"></span>
+      <span class="sel-n" id="selN">0問選択中</span>
+    </div>
+    <div id="qList"></div>
+  </section>
+
+  <p class="foot">MOCK — 生成はダミーデータです。本番の項目はすべて残しています。</p>
+</div>
+
+<div class="genbar"><div class="genbar-in">
+  <button class="gen" id="genBtn">✨ 問題を作成する <span class="cnt" id="genCnt">5問</span></button>
+  <button class="pdf-btn" id="pdfBtn">⬇ PDF</button>
+</div></div>
+
+<div class="toasts" id="toasts"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const state={type:'calculation',unit:0,count:5,pdf:true,excluded:[],picked:new Set()};
+
+const UNITS={
+ calculation:{label:'出題する単元（計算）',items:[
+  ['おまかせ','全単元','中学数学の計算全般から、単元が偏らないように出題します'],
+  ['正負の数の四則計算','中学1年','例：(-3) + 5 × (-2) のような正負の数と四則演算'],
+  ['文字式の計算','中学1年','例：x = -2 のときの式の値、一次式の加減乗除'],
+  ['一次方程式','中学1年','例：3(x - 2) = 7x + 4 のような方程式'],
+  ['式の計算','中学2年','例：多項式の加減、単項式の乗除'],
+  ['連立方程式','中学2年','例：2つの式から x, y を求める計算'],
+  ['展開・因数分解','中学3年','例：(x + 3)(x - 5) の展開、x² - 7x + 12 の因数分解'],
+  ['平方根の計算','中学3年','例：√12 × √3、有理化を含む計算'],
+  ['二次方程式','中学3年','例：x² - 5x + 6 = 0 のような方程式']]},
+ word:{label:'鍛えたい思考パターン',items:[
+  ['おまかせ','全パターン','思考パターンから重ならないように出題します'],
+  ['余事象・引き算の発想','視点の逆転','全体から不要な部分を引いて即答する問題'],
+  ['逆算・ゴールから辿る','視点の逆転','結果から操作を逆にたどって元の数を求める問題'],
+  ['規則性・周期の発見','小さな数で実験','周期を見つけて大きな数でも一瞬で求まる問題'],
+  ['書き出しと一般化','小さな数で実験','小さい数で試して法則・文字式を見つける問題'],
+  ['図形の移動・等積変形','ずらしてまとめる','バラバラの面積や長さを寄せて求める問題'],
+  ['意外なオチ','直感とのズレ','直感と答えがズレて驚く問題']]},
+ mixed:{label:'単元・テーマ（ミックス）',items:[
+  ['おまかせ','ミックス','計算と思考力をバランスよく混ぜて出題します'],
+  ['計算多め','ミックス','計算トレーニング中心、文章題を少し'],
+  ['文章題多め','ミックス','ひらめき中心、計算を少し']]}
+};
+const TYPE_SHORT={calculation:'計算',word:'文章題',mixed:'ミックス'};
+
+/* toast (Sonner風) */
+function toast(msg,icon='✓'){
+  const t=document.createElement('div');t.className='toast';
+  t.innerHTML='<span class="t-ic"></span>';t.querySelector('.t-ic').textContent=icon;t.append(document.createTextNode(msg));
+  $('#toasts').appendChild(t);
+  setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),320)},2600);
+}
+
+/* units carousel */
+function renderUnits(){
+  const set=UNITS[state.type];
+  $('#unitLabel').textContent=set.label;
+  $('#units').innerHTML=set.items.map((u,i)=>
+    `<button class="unit${i===state.unit?' sel':''}" data-i="${i}"><small>${u[1]}</small>${u[0]}</button>`).join('');
+  $('#unitHint').textContent=set.items[state.unit][2];
+  $$('#units .unit').forEach(b=>b.onclick=()=>{
+    state.unit=+b.dataset.i;renderUnits();
+    const nb=$('#units .unit.sel');
+    if(nb)nb.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+  });
+}
+/* type */
+$$('.type').forEach(b=>b.onclick=()=>{
+  $$('.type').forEach(x=>x.classList.toggle('sel',x===b));
+  state.type=b.dataset.type;state.unit=0;renderUnits();
+  $('#heroType').textContent=TYPE_SHORT[state.type];
+  toast(`${b.querySelector('b').textContent}に切り替えました`,'⇄');
+});
+
+/* number roll (NumberFlow風) */
+function renderRoll(n){
+  const roll=$('#roll');const digits=String(n).split('');
+  roll.innerHTML=digits.map(d=>
+    `<span class="col" style="transform:translateY(0)">${[0,1,2,3,4,5,6,7,8,9].map(x=>`<i>${x}</i>`).join('')}</span>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    [...roll.children].forEach((c,i)=>c.style.transform=`translateY(${-46*+digits[i]}px)`);
+  }));
+}
+const NOTES={3:'導入・確認用',5:'おすすめ・小テスト',10:'演習プリント用'};
+function setCount(n,fromSeg){
+  state.count=Math.max(1,Math.min(20,n));
+  renderRoll(state.count);
+  $('#heroCount').textContent=state.count;
+  const gc=$('#genCnt');if(gc)gc.textContent=state.count+'問';
+  $('#statMin').textContent=state.count*2;
+  $('#meterFill').style.width=Math.min(100,state.count*10)+'%';
+  $('#countNote').textContent=NOTES[state.count]||'自由設定（1〜20問）';
+  $$('#seg button').forEach(b=>b.classList.toggle('sel',+b.dataset.n===state.count));
+  moveThumb();
+}
+function moveThumb(){
+  const sel=$('#seg button.sel'),th=$('#thumb');
+  if(!sel){th.style.width='0';return}
+  th.style.left=sel.offsetLeft+'px';th.style.width=sel.offsetWidth+'px';
+}
+$$('#seg button').forEach(b=>b.onclick=()=>setCount(+b.dataset.n,true));
+$('#plus').onclick=()=>setCount(state.count+1);
+$('#minus').onclick=()=>setCount(state.count-1);
+addEventListener('resize',moveThumb);
+
+/* request chips */
+$$('#chips .chip').forEach(c=>c.onclick=()=>{
+  const ta=$('#req'),add=c.dataset.add;
+  if(c.classList.toggle('on')){
+    ta.value=(ta.value?ta.value.replace(/、?$/,'')+'、':'')+add;
+  }else{
+    ta.value=ta.value.replace(add,'').replace(/、{2,}/g,'、').replace(/^、|、$/g,'');
+  }
+  $('#doneReq').classList.toggle('on',!!ta.value.trim());
+});
+$('#req').addEventListener('input',e=>{const v=e.target.value;
+  $('#doneReq').classList.toggle('on',!!v.trim());
+  $$('#chips .chip').forEach(c=>c.classList.toggle('on',v.includes(c.dataset.add)));});
+
+/* exclude */
+function renderTags(){
+  $('#tags').innerHTML=state.excluded.map((t,i)=>
+    `<span class="tag">${t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}<button data-i="${i}" aria-label="外す">✕</button></span>`).join('');
+  $('#exclN').textContent=state.excluded.length+' 件';
+  $$('#tags button').forEach(b=>b.onclick=()=>{
+    const [gone]=state.excluded.splice(+b.dataset.i,1);renderTags();
+    toast(`「${gone}」を除外リストから外しました`,'↩');
+  });
+}
+function addExcl(){
+  const v=$('#exclInput').value.trim();if(!v)return;
+  state.excluded.push(v);$('#exclInput').value='';renderTags();
+  toast(`「${v}」を除外に追加しました`,'🚫');
+}
+$('#exclAdd').onclick=addExcl;
+$('#exclInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)addExcl()});
+
+/* pdf toggle */
+$('#pdfToggle').onclick=e=>{
+  state.pdf=!state.pdf;
+  e.currentTarget.classList.toggle('on',state.pdf);
+  e.currentTarget.setAttribute('aria-checked',state.pdf);
+  toast(state.pdf?'解答ページを入れます':'解答ページなしにしました','📄');
+};
+
+/* dummy generation */
+const DUMMY=[
+ ['次の計算をしなさい。　(-4)² − 3 × (-5)','31','(-4)²=16、-3×(-5)=+15。16+15=31。符号のミスに注意。'],
+ ['x = -3 のとき、2x² − 5x の値を求めなさい。','33','2×9 − 5×(-3) = 18 + 15 = 33。代入はかっこをつけると安全。'],
+ ['方程式 3(x − 2) = 7x + 4 を解きなさい。','x = −2.5','3x−6=7x+4 → −4x=10 → x=−2.5。移項の符号を確認。'],
+ ['√12 × √3 を計算しなさい。','6','√36 = 6。ルートの中同士を先に掛けるのが近道。'],
+ ['x² − 7x + 12 を因数分解しなさい。','(x − 3)(x − 4)','掛けて12、足して−7になる2数は −3 と −4。'],
+ ['1個120円のお菓子をx個、1個80円のお菓子をy個買って合計10個、代金は1040円でした。xとyを求めなさい。','x=6、y=4','x+y=10、120x+80y=1040。連立方程式を解くと x=6、y=4。'],
+ ['ある数を3倍して5を引くと22になりました。もとの数を求めなさい。','9','逆算：22+5=27、27÷3=9。ゴールから辿るのがひらめき。'],
+ ['カレンダーで、ある日から30日後の曜日は、もとの曜日から何日ずれますか。','2日後','30÷7=4あまり2。周期7で割った余りだけずれる。'],
+ ['次の計算をしなさい。　5 − (-8) ÷ 2','9','割り算が先：(-8)÷2=−4。5−(-4)=9。'],
+ ['二次方程式 x² − 5x + 6 = 0 を解きなさい。','x = 2, 3','(x−2)(x−3)=0 と因数分解できる。']];
+let generating=false;
+$('#genBtn').onclick=()=>{
+  if(generating)return;generating=true;
+  const btn=$('#genBtn');btn.disabled=true;
+  btn.innerHTML='生成中…';
+  $('#results').classList.remove('show');
+  const g=$('#genning');g.classList.add('show');
+  g.scrollIntoView({behavior:'smooth',block:'center'});
+  const phases=['考案','検算','解説づくり','完成'];
+  phases.forEach((_,i)=>$('#ph'+i).className='phase');
+  let step=0;
+  const tick=()=>{
+    if(step>0)$('#ph'+(step-1)).className='phase fin';
+    if(step<4){
+      $('#ph'+step).className='phase on';
+      $('#progFill').style.width=((step+1)/4*100)+'%';
+      $('#thinkTitle').textContent=['ひらめき問題を考案中…','答えを検算中…','解説を作成中…','仕上げ中…'][step];
+      step++;setTimeout(tick,750);
+    }else{
+      g.classList.remove('show');generating=false;btn.disabled=false;
+      btn.innerHTML=`✨ 問題を作成する <span class="cnt" id="genCnt">${state.count}問</span>`;
+      showResults();
+      toast(`${state.count}問できました（ダミー）`,'🎉');
+    }
+  };tick();
+};
+function showResults(){
+  const unit=UNITS[state.type].items[state.unit][0];
+  $('#resMeta').textContent=`${TYPE_SHORT[state.type]} ・ ${unit}`;
+  state.picked=new Set();
+  $('#qList').innerHTML=Array.from({length:state.count},(_,i)=>{
+    const d=DUMMY[i%DUMMY.length];
+    return `<article class="q" style="animation-delay:${i*70}ms">
+      <div class="q-top"><div class="q-no"><small>Q${i+1}</small>${String(i+1).padStart(2,'0')}</div>
+      <span class="q-cat">${unit}</span>
+      <button class="pick" data-i="${i}" aria-label="PDFに入れる">✓</button></div>
+      <p class="q-text">${d[0]}</p>
+      <div class="answer" id="ans${i}"><b>解答・解説</b><div class="a">${d[1]}</div><p>${d[2]}</p></div>
+      <div class="q-actions">
+        <button class="ans-btn" data-ans="${i}">解答を見る</button>
+        <button data-copy="${i}">コピー</button>
+      </div></article>`;
+  }).join('');
+  $('#results').classList.add('show');
+  $('#pdfBtn').classList.add('show');
+  updateSel();
+  $$('.pick').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,card=b.closest('.q');
+    state.picked.has(i)?state.picked.delete(i):state.picked.add(i);
+    card.classList.toggle('picked',state.picked.has(i));updateSel();
+  });
+  $$('[data-ans]').forEach(b=>b.onclick=()=>{
+    const a=$('#ans'+b.dataset.ans),open=a.classList.toggle('show');
+    b.textContent=open?'解答を隠す':'解答を見る';
+  });
+  $$('[data-copy]').forEach(b=>b.onclick=()=>toast('問題文をコピーしました（ダミー）','📋'));
+  $('#results').scrollIntoView({behavior:'smooth'});
+}
+function updateSel(){
+  $('#selN').textContent=state.picked.size?`${state.picked.size}問選択中`:'全問PDF対象';
+}
+$('#pdfBtn').onclick=()=>{
+  const n=state.picked.size||state.count;
+  toast(`B5 PDFを作成しました：${n}問${state.pdf?'＋解答ページ':''}（ダミー）`,'⬇');
+};
+
+renderUnits();setCount(5);renderTags();
+</script>
+</body>
+</html>
