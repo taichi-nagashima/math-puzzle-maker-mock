@@ -209,12 +209,13 @@ h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
 /* ---- 生成中 ---- */
 .overlay{
   position:fixed;inset:0;z-index:40;display:grid;place-items:center;
-  pointer-events:none;
+  pointer-events:none;opacity:0;visibility:hidden;
+  transition:opacity .35s var(--ease),visibility 0s linear .35s;
 }
 .overlay::before{content:"";position:absolute;inset:0;background:rgba(10,13,46,.34);
   -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
   opacity:0;transition:opacity .4s var(--ease)}
-.overlay.show{pointer-events:auto}
+.overlay.show{pointer-events:auto;opacity:1;visibility:visible;transition-delay:0s}
 .overlay.show::before{opacity:1}
 .overlay .gen-card{position:relative}
 .gen-card{border-radius:36px;padding:38px 26px 32px;text-align:center}
@@ -352,11 +353,11 @@ h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
 :focus-visible{outline:2px solid rgba(255,255,255,.9);outline-offset:3px}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .glass,.type,.unit,.toast,.gen-card{background:rgba(18,26,62,.94)}
-  .overlay{background:rgba(8,12,36,.8)}
+  .overlay.show{background:rgba(8,12,36,.8)}
 }
 @media (prefers-reduced-transparency:reduce){
   .glass,.type,.unit,.toast,.gen-card{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(18,26,62,.96)}
-  .overlay{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(8,12,36,.88)}
+  .overlay.show{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(8,12,36,.88)}
   .orb{display:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -1109,6 +1110,8 @@ $("#cards").addEventListener("paste",e=>{
   e.preventDefault();
   document.execCommand("insertText",false,(e.clipboardData||window.clipboardData).getData("text/plain"));
 });
+/* 初期表示では生成中オーバーレイを必ず閉じた状態にする（保存状態・URLパラメータに依存しない） */
+(()=>{const ov=$("#overlay");ov.classList.remove("show");ov.setAttribute("aria-hidden","true");ov.inert=true;generating=false;})();
 renderUnits();setCount(5);renderNg(true);syncReq();
 </script>
 </body>
