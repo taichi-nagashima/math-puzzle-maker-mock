@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ひらめき数学</title>
-<meta name="theme-color" content="#1b2a66">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F2F7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ひらめき数学">
@@ -414,6 +415,318 @@ body[data-type="mixed"] .orbs{filter:hue-rotate(-38deg) saturate(1.18)}
   animation:spin 2.6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .card.picked.adopted{box-shadow:inset 0 2px 0 rgba(110,231,183,.55),inset 0 1px 0 rgba(255,255,255,.5),0 24px 48px rgba(8,10,40,.3),0 0 0 2px rgba(255,255,255,.85)}
+
+/* ---- iOSネイティブ配色（2026-12-26 路線変更） ----
+   深い紺＋ネオン環境光（電子的）を廃止し、iOS標準の
+   systemGroupedBackground / secondarySystemGroupedBackground /
+   label階層 / separator / systemBlue等のシステムカラーと、
+   ナビバー・タブバー・シートの自然なマテリアルに寄せる。
+   ライト／ダーク両対応。要素・機能・動きは不変。 */
+:root{
+  color-scheme:light dark;
+  --bg:#F2F2F7;                 /* systemGroupedBackground */
+  --card:#FFFFFF;               /* secondarySystemGroupedBackground */
+  --card-2:#F2F2F7;             /* tertiarySystemGroupedBackground相当 */
+  --material:rgba(249,249,249,.82);      /* ナビバー/タブバーのマテリアル */
+  --material-thick:rgba(255,255,255,.92);/* シート */
+  --label:#000000;
+  --sub:#636366;                /* secondaryLabel相当（コントラスト確保のため不透明） */
+  --faint:#6E6E73;              /* tertiaryLabel相当 */
+  --separator:rgba(60,60,67,.18);
+  --fill:rgba(120,120,128,.12); /* systemFill */
+  --fill-2:rgba(120,120,128,.16);
+  --blue:#007AFF; --blue-text:#0066D6;
+  --green:#34C759; --green-text:#1F7A33;
+  --orange:#FF9500; --orange-text:#9A5B00;
+  --red:#FF3B30; --red-text:#D70015;
+  --ink:var(--label);
+  --glass:var(--card);
+  --glass-soft:var(--card);
+  --edge:var(--separator);
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#000000;
+    --card:#1C1C1E;
+    --card-2:#2C2C2E;
+    --material:rgba(28,28,30,.82);
+    --material-thick:rgba(36,36,38,.94);
+    --label:#FFFFFF;
+    --sub:#AEAEB2;
+    --faint:#98989F;
+    --separator:rgba(84,84,88,.55);
+    --fill:rgba(120,120,128,.24);
+    --fill-2:rgba(120,120,128,.32);
+    --blue:#0A84FF; --blue-text:#409CFF;
+    --green:#30D158; --green-text:#30D158;
+    --orange:#FF9F0A; --orange-text:#FF9F0A;
+    --red:#FF453A; --red-text:#FF6961;
+    --shadow:none;
+  }
+}
+body{background:var(--bg);color:var(--label)}
+.orbs,.grain{display:none}                 /* 環境光・グレイン廃止 */
+body[data-type] .orbs{filter:none}        /* 色のうねり廃止 */
+
+/* マテリアル（すりガラスはiOS標準の質感で維持） */
+.glass{
+  background:var(--card);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  border:1px solid var(--separator);
+  box-shadow:var(--shadow);
+}
+.dock{
+  background:var(--material);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  border-top:.5px solid var(--separator);
+}
+.sheet,.pdf-prev,.gen-card,.toast{
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+}
+.sheet,.pdf-prev,.gen-card{background:var(--material-thick);border:1px solid var(--separator);box-shadow:0 12px 40px rgba(0,0,0,.18)}
+
+/* ヘッダー：iOSラージタイトル */
+.eyebrow{color:var(--blue-text);letter-spacing:.08em}
+h1{text-shadow:none;color:var(--label)}
+h1 .thin{color:var(--sub);font-weight:600}
+.label{color:var(--sub);letter-spacing:.06em}
+
+/* タイプ：白カード＋選択はsystemBlueのティントと枠 */
+.type{
+  background:var(--card);border:1px solid var(--separator);box-shadow:var(--shadow);
+  -webkit-backdrop-filter:none;backdrop-filter:none;color:var(--label);
+}
+.type svg{stroke:var(--sub)}
+.type:not(.on){opacity:1}
+.type:not(.on) .s{opacity:1}
+.type .s{color:var(--sub)}
+.type.on{
+  background:rgba(0,122,255,.12);color:var(--label);
+  border-color:var(--blue);
+  box-shadow:inset 0 0 0 1px var(--blue),var(--shadow);
+}
+@media (prefers-color-scheme:dark){.type.on{background:rgba(10,132,255,.18)}}
+.type.on svg{stroke:var(--blue)}
+.type.on .s{color:var(--sub)}
+
+/* 単元ピル：fill地＋選択はsystemBlue塗り */
+.unit{
+  background:var(--fill);color:var(--label);border:1px solid transparent;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+.unit:not(.on){opacity:1}
+.unit.on{background:var(--blue);color:#fff;box-shadow:0 4px 14px rgba(0,122,255,.35)}
+.unit-group{color:var(--faint)}
+.unit-hint{color:var(--sub)}
+
+/* 問題数 */
+.stepper{
+  background:var(--fill);color:var(--blue);border:none;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+.big-num .roll span{text-shadow:none;color:var(--label)}
+.count-unit{color:var(--sub)}
+.seg{background:var(--fill-2);border:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.seg .thumb{background:var(--card);box-shadow:0 3px 8px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+@media (prefers-color-scheme:dark){.seg .thumb{background:#636366}}
+.seg button{color:var(--label)}
+.seg button.on{color:var(--label)}
+.seg-sub span{color:var(--faint)}
+
+/* grouped list（設定アプリ風） */
+.row:active{background:var(--fill)}
+.row-wrap + .row-wrap{border-top:.5px solid var(--separator)}
+.row .ic{background:var(--blue);border:none;box-shadow:none}
+.row-wrap:nth-child(2) .ic{background:var(--orange)}
+.row .ic svg{stroke:#fff}
+.row .val{color:var(--sub)}
+.row .chev{color:var(--faint)}
+.field{
+  background:var(--fill);color:var(--label);border:1px solid transparent;box-shadow:none;
+}
+.field::placeholder{color:var(--faint)}
+.field:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,122,255,.18)}
+.chip{background:var(--fill);color:var(--label);border:1px solid transparent;box-shadow:none}
+.chip.on{background:var(--blue);color:#fff;box-shadow:none}
+.tag{background:rgba(255,59,48,.12);border:1px solid rgba(255,59,48,.3);color:var(--red-text);
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+@media (prefers-color-scheme:dark){.tag{background:rgba(255,69,58,.18);border-color:rgba(255,69,58,.4)}}
+.tag button{background:rgba(120,120,128,.25);color:var(--label)}
+.empty{color:var(--faint)}
+.add-btn{background:var(--blue);color:#fff;box-shadow:none}
+.req-clear{color:var(--blue-text)}
+.ng-reset{color:var(--red-text)}
+
+/* 生成ボタン：systemBlueのピル */
+.gen{
+  background:var(--blue);color:#fff;border:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:0 10px 28px rgba(0,122,255,.38);
+}
+.gen svg{stroke:#fff}
+.gen .n{color:#fff;opacity:.85}
+
+/* 生成中：シート風マテリアル＋控えめな青 */
+.overlay::before{background:rgba(0,0,0,.28);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.pulse-orb{
+  background:radial-gradient(circle at 35% 32%,rgba(255,255,255,.9),rgba(0,122,255,.55) 55%,rgba(0,122,255,.85) 100%);
+  box-shadow:0 12px 32px rgba(0,122,255,.3),inset 0 -8px 18px rgba(0,60,140,.25),inset 0 6px 14px rgba(255,255,255,.7);
+}
+.pulse-orb::after{background:conic-gradient(from 0deg,transparent 0 70%,rgba(0,122,255,.8) 86%,transparent 100%)}
+.gen-phase{color:var(--label)}
+.gen-dots i{background:var(--fill-2)}
+.gen-dots i.on{background:var(--blue);box-shadow:none}
+.gen-key{color:var(--sub)}
+
+/* 結果カード */
+.res-head span{color:var(--sub)}
+.run-head{color:var(--sub)}
+.card.picked{box-shadow:var(--shadow),0 0 0 2px var(--blue)}
+.card.adopted{border-top-color:var(--green);box-shadow:inset 0 2px 0 var(--green),var(--shadow)}
+.card.picked.adopted{box-shadow:inset 0 2px 0 var(--green),var(--shadow),0 0 0 2px var(--blue)}
+.qnum{color:var(--sub)}
+.badge{background:var(--fill);border:none;color:var(--sub)}
+.pick{border:1.6px solid var(--faint);background:transparent}
+.pick svg{stroke:#fff}
+.card.picked .pick{background:var(--blue);border-color:var(--blue);box-shadow:none}
+.ans-in{background:rgba(52,199,89,.12);border:1px solid rgba(52,199,89,.3);
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+@media (prefers-color-scheme:dark){.ans-in{background:rgba(48,209,88,.16);border-color:rgba(48,209,88,.35)}}
+.ans .a{color:var(--green-text)}
+.ans .how{color:var(--label)}
+.ans-label{color:var(--sub)}
+.hint-row{background:rgba(255,149,0,.12);border:1px solid rgba(255,149,0,.32)}
+@media (prefers-color-scheme:dark){.hint-row{background:rgba(255,159,10,.16);border-color:rgba(255,159,10,.38)}}
+.hint-label{color:var(--orange-text)}
+.hint-label svg{stroke:var(--orange-text)}
+.edit-mark{color:var(--faint)}
+[contenteditable]:focus{background:var(--fill);box-shadow:0 0 0 2px var(--blue)}
+.act{background:var(--fill);border:1px solid transparent;box-shadow:none;color:var(--label)}
+.act.on{background:var(--blue);color:#fff}
+.act.warn.on{background:rgba(255,59,48,.14);color:var(--red-text);border-color:rgba(255,59,48,.35)}
+.act.primary{background:var(--blue);color:#fff;border-color:transparent;box-shadow:0 8px 22px rgba(0,122,255,.32)}
+
+/* PDFバー：grouped list＋iOSスイッチ */
+.pdf-row + .pdf-row{border-top:.5px solid var(--separator)}
+.pdf-row .sub{color:var(--sub)}
+.switch{background:var(--fill-2);border:none;box-shadow:none}
+.switch::after{background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 0 0 .5px rgba(0,0,0,.04)}
+.switch.on{background:var(--green)}
+.pdf-btn{background:var(--blue);color:#fff;box-shadow:0 8px 22px rgba(0,122,255,.3)}
+.mini{color:var(--blue-text)}
+
+/* トースト：iOS風の反転マテリアル */
+.toast{
+  background:rgba(28,28,30,.92);color:#fff;border:none;
+  box-shadow:0 12px 36px rgba(0,0,0,.25);
+}
+@media (prefers-color-scheme:dark){.toast{background:rgba(242,242,247,.94);color:#000}}
+.toast svg{stroke:var(--green)}
+.toast.warn svg{stroke:var(--orange)}
+.toast .undo{color:#64D2FF}
+@media (prefers-color-scheme:dark){.toast .undo{color:#0066D6}}
+
+/* シート／エラー */
+.sheet-wrap{background:rgba(0,0,0,.32)}
+.sheet button{color:var(--label)}
+.sheet button+button{border-top:.5px solid var(--separator)}
+.sheet button small{color:var(--sub)}
+.sheet .cancel{color:var(--blue-text)}
+.error-card h3{color:var(--label)}
+.error-card p,.error-card details{color:var(--sub)}
+.retry-btn{background:var(--blue);color:#fff;box-shadow:0 8px 22px rgba(0,122,255,.3)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* 透明度を下げる設定／backdrop非対応：不透明マテリアル */
+@media (prefers-reduced-transparency:reduce){
+  .dock,.sheet,.pdf-prev,.gen-card,.toast{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .dock{background:var(--bg)}
+  .sheet,.pdf-prev,.gen-card{background:var(--card)}
+  .overlay.show{background:rgba(0,0,0,.45)}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .dock{background:var(--bg)}
+  .sheet,.pdf-prev,.gen-card{background:var(--card)}
+  .overlay.show{background:rgba(0,0,0,.45)}
+}
+
+/* ---- iOS配色レビュー修正（Antigravity Neon XHigh） ---- */
+html,body{background:var(--bg);color:var(--label)}
+:root{--blue-fill:#006EE6}
+@media (prefers-color-scheme:dark){:root{--blue-fill:#0070E0}}
+.unit.on,.chip.on,.add-btn,.gen,.act.primary,.pdf-btn,.retry-btn{background:var(--blue-fill);color:#fff;box-shadow:none}
+.gen .n{color:#fff;opacity:1}
+.unit.on:disabled{opacity:1;background:var(--fill);color:var(--sub);box-shadow:none}
+.dock{pointer-events:auto;padding:10px 20px calc(12px + env(safe-area-inset-bottom))}
+.gen{padding:14px 32px;font-size:17px}
+.toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+@media (prefers-color-scheme:dark){
+  .toast{background:rgba(242,242,247,.96);color:#000}
+  .toast svg{stroke:#1F7A33}
+  .toast.warn svg{stroke:#9A5B00}
+  .toast .undo{color:#0055B8}
+}
+.pdf-prev{background:var(--bg)}
+@media (prefers-color-scheme:dark){.pdf-prev{background:var(--card)}}
+.sheet-page{border:.5px solid var(--separator);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.switch::after{top:3px;left:3px}
+.type.on{background:linear-gradient(rgba(0,122,255,.10),rgba(0,122,255,.10)),var(--card)}
+@media (prefers-color-scheme:dark){
+  .type.on{background:linear-gradient(rgba(10,132,255,.16),rgba(10,132,255,.16)),var(--card)}
+  .field:focus{box-shadow:0 0 0 4px rgba(10,132,255,.26)}
+}
+.pulse-orb{width:56px;height:56px;background:none;border:3.5px solid var(--fill-2);box-shadow:none;animation:none}
+.pulse-orb::after{inset:-3.5px;
+  background:conic-gradient(from 0deg,transparent 0 65%,var(--blue) 95%,transparent 100%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));
+  animation:spin 1s linear infinite}
+#ngRow .ic{background:var(--red)}
+.field::placeholder{color:var(--sub)}
+.act.warn.on{background:rgba(255,59,48,.11);color:var(--red-text);border-color:rgba(255,59,48,.32)}
+@media (prefers-color-scheme:dark){
+  .act.warn.on{background:rgba(255,69,58,.18);color:var(--red-text);border-color:rgba(255,69,58,.4)}
+}
+.act.on{background:rgba(0,122,255,.12);color:var(--blue-text)}
+@media (prefers-color-scheme:dark){.act.on{background:rgba(10,132,255,.20);color:var(--blue-text)}}
+.card.picked{border-color:rgba(0,122,255,.35);box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.card.picked{border-color:rgba(10,132,255,.45)}}
+.card.adopted{border-top-color:var(--separator);box-shadow:inset 4px 0 0 var(--green),var(--shadow)}
+.card.picked.adopted{border-color:rgba(0,122,255,.35);box-shadow:inset 4px 0 0 var(--green),var(--shadow)}
+.card-actions .act{min-width:0;padding:11px 6px}
+.type:not(.on) .s{opacity:1;transform:none}
+.seg-sub span{font-size:11px}
+.sheet-wrap{background:rgba(0,0,0,.32);-webkit-backdrop-filter:none;backdrop-filter:none}
+@media (prefers-color-scheme:dark){.sheet-wrap{background:rgba(0,0,0,.55)}}
+.sheet button{border-radius:12px}
+.sheet button:active{transform:none;background:var(--fill)}
+.glass{border:.5px solid var(--separator);box-shadow:none}
+@media (prefers-reduced-transparency:reduce){
+  .dock,.sheet,.pdf-prev,.gen-card,.toast,.sheet-wrap,.overlay::before{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .dock{background:var(--card)}
+  .sheet,.pdf-prev,.gen-card{background:var(--card)}
+  .toast{background:#1C1C1E}
+  .overlay::before{background:rgba(0,0,0,.55)}
+  .overlay.show{background:none}
+  .sheet-wrap{background:rgba(0,0,0,.5)}
+}
+@media (prefers-reduced-transparency:reduce) and (prefers-color-scheme:dark){
+  .sheet,.pdf-prev,.gen-card{background:var(--card-2)}
+  .toast{background:#F2F2F7}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .dock{background:var(--card)}
+  .sheet,.pdf-prev,.gen-card{background:var(--card)}
+  .toast{background:#1C1C1E}
+  .overlay::before{background:rgba(0,0,0,.55)}
+  .overlay.show{background:none}
+  @media (prefers-color-scheme:dark){
+    .sheet,.pdf-prev,.gen-card{background:var(--card-2)}
+    .toast{background:#F2F2F7}
+  }
+}
 </style>
 </head>
 <body data-type="calculation">
@@ -529,7 +842,7 @@ body[data-type="mixed"] .orbs{filter:hue-rotate(-38deg) saturate(1.18)}
 
 <div class="dock">
   <button type="button" class="gen" id="genBtn">
-    <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M12 12v6M9 15h6"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M12 12v6M9 15h6"/></svg>
     つくる<span class="n" id="genN">5問</span>
   </button>
 </div>
