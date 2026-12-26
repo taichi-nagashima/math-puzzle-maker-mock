@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ひらめき数学</title>
+<meta name="theme-color" content="#1b2a66">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ひらめき数学">
 <link rel="icon" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
@@ -280,27 +284,69 @@ h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
   background:linear-gradient(160deg,#fff,rgba(219,234,254,.85));
   box-shadow:inset 0 1px 0 #fff,0 16px 32px rgba(6,8,36,.35)}
 .pdf-btn:disabled{opacity:.45}
-.mini{font-size:13px;font-weight:600;color:var(--sub);padding:6px 8px;min-height:44px}
+.mini{white-space:nowrap;font-size:13px;font-weight:600;color:var(--sub);padding:6px 8px;min-height:44px}
 .mini:active{transform:none;opacity:.6}
 
 /* ---- トースト ---- */
 .toast{
   position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));z-index:50;
   transform:translate(-50%,24px) scale(.92);opacity:0;pointer-events:none;
-  display:flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;
-  font-size:15px;font-weight:700;white-space:nowrap;max-width:calc(100vw - 40px);
+  display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:26px;
+  font-size:15px;font-weight:700;max-width:calc(100vw - 40px);line-height:1.45;
   background:linear-gradient(150deg,rgba(24,34,78,.88),rgba(16,24,60,.82));
   -webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);
   border:1px solid rgba(255,255,255,.5);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 22px 44px rgba(6,8,36,.4);
   transition:all .55s var(--spring);
 }
-.toast.show{transform:translate(-50%,0) scale(1);opacity:1}
+.toast.show{transform:translate(-50%,0) scale(1);opacity:1;pointer-events:auto}
+.toast #toastMsg{min-width:0}
 .toast svg{width:18px;height:18px;stroke:#6ee7b7;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 
 .pick::before{content:"";position:absolute;inset:-7px}
 .tag button::before{content:"";position:absolute;inset:-11px}
 .switch::before{content:"";position:absolute;inset:-6px 0}
+.unit-hint{font-size:13px;color:var(--sub);margin:-8px 4px 0;min-height:18px}
+.req-clear{margin-top:10px;font-size:13px;font-weight:600;color:var(--sub);padding:6px 2px;min-height:36px}
+.ng-reset{margin-top:12px;font-size:13px;font-weight:600;color:#f9a8d4;padding:6px 2px;min-height:36px}
+.run-head{font-size:14px;font-weight:700;color:var(--sub);margin:26px 4px 12px}
+.badge{font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3)}
+.card-title{font-size:19px;font-weight:800;line-height:1.4;margin-top:14px}
+[contenteditable]{border-radius:10px;outline:none}
+[contenteditable]:focus{background:rgba(255,255,255,.1);box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.hint-row{display:flex;align-items:center;gap:10px;margin-top:14px;padding:13px 15px;border-radius:18px;background:rgba(251,191,36,.14);border:1px solid rgba(252,211,77,.35);font-size:14px;line-height:1.6}
+.hint-row .ht{flex:1;min-width:0}
+.hint-row.off .ht{opacity:.35;text-decoration:line-through}
+.hint-sw{width:46px;height:28px}
+.hint-sw::after{width:22px;height:22px}
+.hint-sw.on::after{transform:translateX(18px)}
+.ans .a,.ans .how,.q,.ht,.card-title{white-space:pre-wrap;overflow-wrap:anywhere}
+.ans-label{font-size:12px;font-weight:700;color:rgba(255,255,255,.7);margin-bottom:4px}
+.ans-label2{margin-top:12px}
+.hint-label{font-size:12px;font-weight:800;color:#fcd34d;white-space:nowrap}
+.edit-mark{font-size:12px;color:var(--faint)}
+.unit:disabled{opacity:.75}
+.gen:disabled{opacity:.6}
+.seg-sub{display:flex;margin-top:8px}
+.seg-sub span{flex:1;text-align:center;font-size:11px;color:var(--faint)}
+.gen-card{max-width:calc(100vw - 40px)}
+.sheet-wrap{position:fixed;inset:0;z-index:60;display:grid;align-items:end;justify-items:center;background:rgba(8,11,40,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s}
+.sheet-wrap.show{opacity:1;pointer-events:auto}
+.sheet{width:min(480px,calc(100vw - 24px));border-radius:30px;padding:12px;margin-bottom:calc(14px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .5s var(--spring)}
+.sheet-wrap.show .sheet{transform:none}
+.sheet button{display:block;width:100%;text-align:left;padding:16px 18px;border-radius:20px;font-size:16px;font-weight:700}
+.sheet button+button{border-top:1px solid rgba(255,255,255,.14)}
+.sheet button small{display:block;font-size:12px;font-weight:500;color:var(--sub);margin-top:2px}
+.sheet .cancel{text-align:center;color:var(--sub)}
+.pdf-prev{width:min(440px,calc(100vw - 32px));max-height:82dvh;overflow:auto;border-radius:26px;padding:18px;margin-bottom:calc(14px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .5s var(--spring)}
+.sheet-wrap.show .pdf-prev{transform:none}
+.sheet-page{background:#fff;color:#111;border-radius:8px;padding:26px 24px;margin-bottom:14px;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;position:relative;min-height:300px}
+.sheet-page h3{text-align:center;font-size:19px;letter-spacing:.08em;margin-bottom:20px}
+.sheet-page .pi{margin-bottom:18px;font-size:15px;line-height:1.7;white-space:pre-wrap}
+.sheet-page .ph{font-size:12px;color:#444;font-family:sans-serif}
+.sheet-page .foot{transform:rotate(180deg);text-align:right;font-size:12px;margin-top:26px}
+.toast .undo{font-weight:800;color:#7dd3fc;padding:4px 2px 4px 10px;white-space:nowrap}
+.gen-key{font-size:13px;color:var(--sub);margin-top:14px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:2px solid rgba(255,255,255,.9);outline-offset:3px}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
@@ -346,6 +392,7 @@ h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
 
   <p class="label" id="unitLabel">単元</p>
   <div class="units" id="units" role="radiogroup" aria-label="単元"></div>
+  <p class="unit-hint" id="unitHint"></p>
 
   <p class="label">問題数</p>
   <section class="glass count-panel" aria-label="問題数">
@@ -357,12 +404,13 @@ h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
       </div>
       <button type="button" class="stepper" id="plus" aria-label="増やす">＋</button>
     </div>
-    <div class="seg" id="seg">
+    <div class="seg" id="seg" role="radiogroup" aria-label="問題数プリセット">
       <div class="thumb" id="segThumb"></div>
       <button type="button" data-n="3">3問</button>
       <button type="button" data-n="5" class="on">5問</button>
       <button type="button" data-n="10">10問</button>
     </div>
+    <div class="seg-sub"><span>導入・確認用</span><span>おすすめ・小テスト</span><span>演習プリント用</span></div>
   </section>
 
   <p class="label">くわしく</p>
@@ -375,8 +423,9 @@ h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>
       </button>
       <div class="expand" id="reqExpand"><div class="expand-in">
-        <input class="field" id="reqInput" aria-label="要望" type="text" placeholder="例：駅や時計を題材に" autocomplete="off">
+        <input class="field" id="reqInput" aria-label="要望" type="text" placeholder="例：お菓子や部活の話題で、少し優しめで（空欄でOK）" autocomplete="off">
         <div class="chips" id="chips"></div>
+        <button type="button" class="req-clear" id="reqClear">要望をクリア</button>
       </div></div>
     </div>
     <div class="row-wrap">
@@ -393,6 +442,7 @@ h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
           <input class="field" id="ngInput" aria-label="除外したいネタ" type="text" placeholder="除外したいネタ" autocomplete="off">
           <button type="button" class="add-btn" id="ngAdd">追加</button>
         </div>
+        <button type="button" class="ng-reset" id="ngReset">初期状態に戻す</button>
       </div></div>
     </div>
   </section>
@@ -403,14 +453,21 @@ h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
     <section class="glass pdf-bar">
       <div class="pdf-row">
         <div>解答ページ<div class="sub">解説つきで入れる</div></div>
-        <button type="button" class="switch on" id="ansSwitch" role="switch" aria-checked="true" aria-label="解答ページを入れる"></button>
+        <button type="button" class="switch" id="ansSwitch" role="switch" aria-checked="false" aria-label="解答ページを入れる"></button>
       </div>
       <div class="pdf-row">
         <div>選択</div>
-        <div style="margin-left:auto;display:flex;gap:14px">
+        <div style="margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end">
           <button type="button" class="mini" id="pickAll">すべて</button>
           <button type="button" class="mini" id="pickNone">解除</button>
-          <button type="button" class="mini" id="clearRes">消す</button>
+          <button type="button" class="mini" id="clearRes">結果を消す</button>
+        </div>
+      </div>
+      <div class="pdf-row">
+        <div>解説</div>
+        <div style="margin-left:auto;display:flex;gap:10px">
+          <button type="button" class="mini" id="openAll">すべて開く</button>
+          <button type="button" class="mini" id="closeAll">すべて閉じる</button>
         </div>
       </div>
       <button type="button" class="pdf-btn" id="pdfBtn">PDFにする</button>
@@ -429,61 +486,101 @@ h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
   <div class="glass gen-card">
     <div class="pulse-orb"></div>
     <p class="gen-phase" id="genPhase">考えています</p>
-    <div class="gen-dots" id="genDots"><i></i><i></i><i></i><i></i></div>
+    <div class="gen-dots" id="genDots"><i></i><i></i><i></i></div>
+    <p class="gen-key">みほさんのGeminiで考え中…<br>画面を閉じずにお待ちください</p>
   </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite">
-  <svg viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg><span id="toastMsg"></span>
+  <svg viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg><span id="toastMsg"></span><button type="button" class="undo" id="toastUndo" hidden>元に戻す</button>
+</div>
+
+<div class="sheet-wrap" id="copySheet" aria-hidden="true">
+  <div class="glass sheet" role="menu" aria-label="コピー">
+    <button type="button" data-copy="adopt">コピーして採用<small>問題＋ヒントをコピーし、次回から同系統を除外</small></button>
+    <button type="button" data-copy="q">問題のみ<small>タイトル＋問題＋ヒント</small></button>
+    <button type="button" data-copy="a">答え＋解説</button>
+    <button type="button" data-copy="all">問題〜解説を一括</button>
+    <button type="button" class="cancel" data-copy="cancel">キャンセル</button>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="pdfSheet" aria-hidden="true">
+  <div class="glass pdf-prev" role="dialog" aria-label="PDFプレビュー">
+    <div id="pdfPages"></div>
+    <button type="button" class="pdf-btn" id="pdfClose">閉じる</button>
+  </div>
 </div>
 
 <script>
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 
-/* ---------- データ（本番の単元を短縮表示） ---------- */
+/* ---------- データ（本番 CATEGORY_SETS と1対1、表示名のみ短縮） ---------- */
 const UNITS={
-  calculation:{label:"単元",groups:[
-    [null,["おまかせ"]],
-    ["中1",["正負の四則","文字式","一次方程式"]],
-    ["中2",["式の計算","連立方程式"]],
-    ["中3",["展開・因数分解","平方根","二次方程式"]]
+  calculation:{label:"単元（計算）",groups:[
+    [null,[["おまかせ","中学数学の計算全般から、単元が偏らないように出題します"]]],
+    ["中学1年",[["正負の四則","例：(-3) + 5 × (-2) のような、正負の数と四則演算の計算"],["文字式","例：x = -2 のときの式の値、一次式の加減乗除"],["一次方程式","例：3(x - 2) = 7x + 4 のような一次方程式を解く計算"]]],
+    ["中学2年",[["式の計算","例：多項式の加減、単項式の乗除"],["連立方程式","例：2つの式から x, y を求める連立方程式の計算"]]],
+    ["中学3年",[["展開・因数分解","例：(x + 3)(x - 5) の展開、x² - 7x + 12 の因数分解"],["平方根","例：√12 × √3、有理化を含む平方根の計算"],["二次方程式","例：x² - 5x + 6 = 0 のような二次方程式を解く計算"]]]
   ]},
   word:{label:"思考パターン",groups:[
-    [null,["おまかせ"]],
-    ["逆転",["余事象","逆算"]],
-    ["周期",["規則性","書き出し"]],
-    ["まとめる",["等積変形","ペア作り"]],
-    ["罠",["重なり","割合・速さ"]],
-    ["推理",["仮平均","天秤推理"]]
+    [null,[["おまかせ","5つの思考パターンから重ならないようにバランスよく出題します"]]],
+    ["① 視点の逆転",[["余事象・引き算","例：まともに数えず「全体から不要な部分を引く」ことで即答する問題"],["逆算・ゴールから辿る","例：結果から操作を逆にたどって、はじめの数を求める問題"]]],
+    ["② 小さな数で実験・周期性",[["規則性・周期","例：カレンダーや繰り返す数列の周期を見つけて大きな数でも一瞬で求まる問題"],["書き出しと一般化","例：最初の3〜4回を書き出すと法則が見え、文字式で表せる問題"]]],
+    ["③ ずらしてまとめる",[["図形の移動・等積変形","例：バラバラに見える面積や長さを端に寄せて1つにまとめる問題"],["計算の工夫・ペア作り","例：1から100までの和をペアにして一瞬で求めるような工夫の問題"]]],
+    ["④ 直感のズレ・重なりの罠",[["重なり・ベン図","例：のりしろや重なった部分を二重に数えてしまう罠の問題"],["割合・速さの落とし穴","例：往復の平均速度や「増えてから減る」割合の勘違いを突く問題"]]],
+    ["⑤ 基準からのズレ・天秤推理",[["仮平均・基準との差","例：仮の基準からのズレを集めて平均や合計を暗算で出す問題"],["つり合い・条件推理","例：2つの条件の差や天秤のつり合いから推理する問題"]]]
   ]},
-  mixed:{label:"単元",groups:[[null,["全範囲から自動"]]]}
+  mixed:{label:"単元・テーマ（自動）",groups:[[null,[["全範囲から自動","計算と思考力をバランスよく出題します"]]]]}
 };
-const CHIPS=["部活・学校行事","お菓子・買い物","優しめ","図なし","意外なオチ"];
-const POOL=[
-  {q:"列車が時速60kmで走り、ツバメが時速80kmで往復します。2つの駅は50km。列車が着くまでにツバメは何km飛ぶ？",a:"66.7km",how:"列車の時間は50÷60時間。その間ツバメは80×(50÷60)=66.7km。往復を数えなくていい。",type:"word",tag:"速さの往復"},
-  {q:"(-3) + 5 × (-2) − (-8) ÷ 4 を計算しなさい。",a:"−11",how:"かけ算・わり算が先。5×(-2)=-10、(-8)÷4=-2。-3-10-(-2)=-11。",type:"calculation",tag:"正負の四則"},
-  {q:"1から100までの和を、10秒で求めるには？",a:"5050",how:"1+100、2+99…と101のペアが50組。101×50=5050。",type:"word",tag:"ペア作り"},
-  {q:"x² − 7x + 12 を因数分解しなさい。",a:"(x−3)(x−4)",how:"かけて12、たして−7になるのは−3と−4。",type:"calculation",tag:"因数分解"},
-  {q:"クラス40人中、サッカー部18人、野球部15人、両方7人。どちらでもない人は？",a:"14人",how:"18+15−7=26人がどちらか。40−26=14人。重なりを1回引く。",type:"word",tag:"重なり"},
-  {q:"√12 × √3 − √27 を計算しなさい。",a:"6 − 3√3",how:"√12×√3=√36=6。√27=3√3。だから6−3√3。",type:"calculation",tag:"平方根"},
-  {q:"ある数を3倍して5を引くと22。元の数は？",a:"9",how:"逆にたどる。(22+5)÷3=9。",type:"word",tag:"逆算"},
-  {q:"3(x − 2) = 7x + 4 を解きなさい。",a:"x = −2.5",how:"3x−6=7x+4 → −4x=10 → x=−2.5。",type:"calculation",tag:"一次方程式"},
-  {q:"今日が水曜日のとき、100日後は何曜日？",a:"金曜日",how:"100÷7=14あまり2。水曜の2日後は金曜。",type:"word",tag:"周期"},
-  {q:"5人の平均が基準60点から +4, −2, +7, −5, +1。平均は？",a:"61点",how:"ズレの合計は+5。60+5÷5=61点。",type:"word",tag:"仮平均"}
+/* 本番ワンタップ追加5種（表示名／実際に要望へ入る文） */
+const CHIPS=[
+  ["部活・学校行事","部活や学校行事の話題で"],
+  ["お菓子・買い物","お菓子や買い物の話題で"],
+  ["優しめ","中1でも解ける優しめな難易度で"],
+  ["図なし・文章のみ","図を使わず文章だけで状況が浮かぶ問題で"],
+  ["意外なオチ","直感と答えがズレて驚く問題で"]
 ];
+const POOL=[
+  {title:"ツバメはどこまで飛ぶ？",cat:"速さ・往復",q:"列車が時速60kmで走り、ツバメが時速80kmで往復します。2つの駅は50km。列車が着くまでにツバメは何km飛ぶ？",hint:"ツバメの往復を1回ずつ数えなくても、飛んでいる時間だけ分かればよい。",a:"66.7km",how:"列車の時間は50÷60時間。その間ツバメは80×(50÷60)=66.7km。往復を数えなくていい。",type:"word",tag:"速さの往復"},
+  {title:"正負の四則計算",cat:"正の数・負の数",q:"(-3) + 5 × (-2) − (-8) ÷ 4 を計算しなさい。",hint:"かけ算・わり算を先に計算する。",a:"−11",how:"5×(-2)=-10、(-8)÷4=-2。-3-10-(-2)=-11。",type:"calculation",tag:"正負の四則"},
+  {title:"1から100までの和",cat:"計算の工夫・ペア作り",q:"1から100までの和を、10秒で求めるには？",hint:"両端どうしを組にしてみる。",a:"5050",how:"1+100、2+99…と101のペアが50組。101×50=5050。",type:"word",tag:"ペア作り"},
+  {title:"因数分解",cat:"多項式・因数分解",q:"x² − 7x + 12 を因数分解しなさい。",hint:"かけて12、たして−7になる2数を探す。",a:"(x−3)(x−4)",how:"かけて12、たして−7になるのは−3と−4。",type:"calculation",tag:"因数分解"},
+  {title:"どちらでもない人は何人？",cat:"重なり・ベン図",q:"クラス40人中、サッカー部18人、野球部15人、両方7人。どちらでもない人は？",hint:"両方の人は2回数えられている。",a:"14人",how:"18+15−7=26人がどちらか。40−26=14人。重なりを1回引く。",type:"word",tag:"重なり"},
+  {title:"平方根の計算",cat:"平方根",q:"√12 × √3 − √27 を計算しなさい。",hint:"√27は○√3の形に直せる。",a:"6 − 3√3",how:"√12×√3=√36=6。√27=3√3。だから6−3√3。",type:"calculation",tag:"平方根"},
+  {title:"元の数はいくつ？",cat:"逆算",q:"ある数を3倍して5を引くと22。元の数は？",hint:"操作を逆向きにたどる。",a:"9",how:"逆にたどる。(22+5)÷3=9。",type:"word",tag:"逆算"},
+  {title:"一次方程式",cat:"一次方程式",q:"3(x − 2) = 7x + 4 を解きなさい。",hint:"かっこを外して移項する。",a:"x = −2.5",how:"3x−6=7x+4 → −4x=10 → x=−2.5。",type:"calculation",tag:"一次方程式"},
+  {title:"100日後の曜日",cat:"規則性・周期",q:"今日が水曜日のとき、100日後は何曜日？",hint:"曜日は7日周期。100を7で割った余りを見る。",a:"金曜日",how:"100÷7=14あまり2。水曜の2日後は金曜。",type:"word",tag:"周期"},
+  {title:"仮平均で暗算",cat:"仮平均・基準との差",q:"5人の平均が基準60点から +4, −2, +7, −5, +1。平均は？",hint:"ズレだけを合計して5で割る。",a:"61点",how:"ズレの合計は+5。60+5÷5=61点。",type:"word",tag:"仮平均"},
+  {title:"連立方程式",cat:"連立方程式",q:"x + y = 10、x − y = 4 のとき、x と y を求めなさい。",hint:"2つの式をたすと y が消える。",a:"x = 7, y = 3",how:"辺々たして 2x = 14 → x = 7。y = 10 − 7 = 3。",type:"calculation",tag:"連立方程式"},
+  {title:"二次方程式",cat:"二次方程式",q:"x² − 5x + 6 = 0 を解きなさい。",hint:"左辺を因数分解できる。",a:"x = 2, 3",how:"(x−2)(x−3)=0 だから x=2, 3。",type:"calculation",tag:"二次方程式"}
+];
+const NG_KEY="math_puzzle_mock_ng_list"; /* 本番キーと分離（同一オリジンで本番を汚さない） */
+function loadNg(){try{const v=JSON.parse(localStorage.getItem(NG_KEY));return Array.isArray(v)?v:[];}catch{return[];}}
+const state={type:"calculation",unit:"おまかせ",count:5,ng:loadNg(),runSeq:0};
 
-const state={type:"calculation",unit:"おまかせ",count:5,chips:new Set(),ng:[],picked:new Set(),shown:[]};
-
-/* ---------- トースト ---------- */
+/* ---------- トースト（元に戻す付き） ---------- */
 let toastTimer;
-function toast(msg){
+function toast(msg,undo){
   $("#toastMsg").textContent=msg;
+  const u=$("#toastUndo");
+  u.hidden=!undo;
+  u.onclick=undo?()=>{undo();$("#toast").classList.remove("show");}:null;
   const t=$("#toast");t.classList.add("show");
-  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2200);
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),undo?3600:2200);
+}
+async function copyText(text,msg,undo){
+  try{await navigator.clipboard.writeText(text);}
+  catch{
+    const ta=document.createElement("textarea");ta.value=text;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);
+    ta.select();const ok=document.execCommand("copy");ta.remove();
+    if(!ok){toast("コピーできませんでした");return;}
+  }
+  toast(msg,undo);
 }
 
-/* ---------- タイプ ---------- */
+/* ---------- タイプ・単元（ヒント付き） ---------- */
 function renderUnits(){
   const set=UNITS[state.type];
   $("#unitLabel").textContent=set.label;
@@ -491,15 +588,17 @@ function renderUnits(){
   let first=true;
   set.groups.forEach(([g,items])=>{
     if(g){const s=document.createElement("span");s.className="unit-group";s.textContent=g;box.appendChild(s);}
-    items.forEach(u=>{
+    items.forEach(([u,hint])=>{
       const b=document.createElement("button");
       b.type="button";b.className="unit";b.textContent=u;b.setAttribute("role","radio");
       const on=first;first=false;
-      if(on){b.classList.add("on");state.unit=u;}
+      if(on){b.classList.add("on");state.unit=u;$("#unitHint").textContent=hint;}
       b.setAttribute("aria-checked",on);
+      b.disabled=state.type==="mixed"; /* 本番はミックス時セレクト無効 */
       b.onclick=()=>{
         $$(".unit").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-checked","false")});
         b.classList.add("on");b.setAttribute("aria-checked","true");state.unit=u;
+        $("#unitHint").textContent=hint;
         b.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
       };
       box.appendChild(b);
@@ -514,7 +613,7 @@ $$(".type").forEach(b=>b.onclick=()=>{
   state.type=b.dataset.type;renderUnits();
 });
 
-/* ---------- 問題数 ---------- */
+/* ---------- 問題数（本番は3/5/10。モックはステッパーで1〜20も可＝上位互換） ---------- */
 const roll=$("#roll");
 for(let i=1;i<=20;i++){const s=document.createElement("span");s.textContent=i;roll.appendChild(s);}
 function setCount(n){
@@ -544,61 +643,76 @@ function wireRow(rowId,expId){
 wireRow("#reqRow","#reqExpand");wireRow("#ngRow","#ngExpand");
 function refreshExpand(exp){if(exp.style.maxHeight&&exp.style.maxHeight!=="0px")exp.style.maxHeight=exp.scrollHeight+"px";}
 
-/* ---------- 要望チップ ---------- */
+/* ---------- 要望（チップは本番同様、文を入力欄へ追加／再タップで外す） ---------- */
 const reqInput=$("#reqInput");
-CHIPS.forEach(c=>{
+CHIPS.forEach(([label,phrase])=>{
   const b=document.createElement("button");
-  b.type="button";b.className="chip";b.textContent=c;
+  b.type="button";b.className="chip";b.textContent="＋"+label;b.dataset.phrase=phrase;
   b.onclick=()=>{
-    if(state.chips.has(c)){state.chips.delete(c);b.classList.remove("on");}
-    else{state.chips.add(c);b.classList.add("on");}
-    syncReq();
+    const cur=reqInput.value.trim();
+    if(cur.includes(phrase)){
+      reqInput.value=cur.replace(phrase,"").replace(/、、/g,"、").replace(/^、|、$/g,"").trim();
+    }else{
+      reqInput.value=cur?cur+"、"+phrase:phrase;
+    }
+    syncReq();refreshExpand($("#reqExpand"));
   };
   $("#chips").appendChild(b);
 });
 function syncReq(){
-  const parts=CHIPS.filter(c=>state.chips.has(c));
-  const free=reqInput.value.trim();
-  const label=[...new Set([...parts,free].filter(Boolean))].join("・");
-  $("#reqVal").textContent=label||"なし";
+  $$("#chips .chip").forEach(b=>b.classList.toggle("on",reqInput.value.includes(b.dataset.phrase)));
+  $("#reqVal").textContent=reqInput.value.trim()||"なし";
 }
 reqInput.addEventListener("input",syncReq);
+$("#reqClear").onclick=()=>{if(!reqInput.value.trim())return;reqInput.value="";syncReq();toast("要望をクリアしました");};
 
-/* ---------- 除外 ---------- */
+/* ---------- 除外（保存・リセット・元に戻す） ---------- */
+function saveNg(){try{localStorage.setItem(NG_KEY,JSON.stringify(state.ng));}catch{}}
 function renderNg(){
+  saveNg();
   const box=$("#ngTags");box.innerHTML="";
   state.ng.forEach((t,i)=>{
     const d=document.createElement("span");d.className="tag";
     d.append(document.createTextNode(t));
     const x=document.createElement("button");x.type="button";x.textContent="×";x.setAttribute("aria-label",t+"を外す");
-    x.onclick=()=>{state.ng.splice(i,1);renderNg();toast("除外から外しました");};
+    x.onclick=()=>{
+      state.ng.splice(i,1);renderNg();
+      toast("「"+t+"」を除外から外しました",()=>{if(!state.ng.includes(t))state.ng.push(t);renderNg();});
+    };
     d.appendChild(x);box.appendChild(d);
   });
   $("#ngEmpty").style.display=state.ng.length?"none":"";
-  $("#ngVal").textContent=state.ng.length+"件";
+  $("#ngVal").textContent=state.ng.length+"件を自動除外中";
   refreshExpand($("#ngExpand"));
   $$(".ng-btn").forEach(btn=>{
     const ex=state.ng.includes(btn.dataset.tag);
     btn.classList.toggle("on",ex);
     btn.setAttribute("aria-pressed",ex);
-    btn.textContent=ex?"除外済み":"除外";
+    btn.textContent=ex?"除外登録済み":"次回から除外";
   });
 }
-function addNg(v){
-  v=(v||"").trim();if(!v)return;
-  if(state.ng.includes(v)){toast("もう入っています");return;}
-  state.ng.push(v);renderNg();toast("除外に追加しました");
+function addNg(v,quiet){
+  v=(v||"").trim();if(!v)return false;
+  if(state.ng.includes(v)){if(!quiet)toast("もう入っています");return false;}
+  state.ng.push(v);renderNg();
+  if(!quiet)toast("「"+v+"」を除外に追加しました",()=>{state.ng=state.ng.filter(t=>t!==v);renderNg();});
+  return true;
 }
 $("#ngAdd").onclick=()=>{addNg($("#ngInput").value);$("#ngInput").value="";};
 $("#ngInput").addEventListener("keydown",e=>{
   if(e.key==="Enter"&&!e.isComposing){e.preventDefault();$("#ngAdd").click();}
 });
+$("#ngReset").onclick=()=>{
+  if(!state.ng.length)return;
+  const prev=[...state.ng];state.ng=[];renderNg();
+  toast("除外リストを初期状態（空白）に戻しました",()=>{state.ng=prev;renderNg();});
+};
 
-/* ---------- 生成 ---------- */
-const PHASES=["考えています","検算しています","解説を書いています","仕上げています"];
+/* ---------- 生成（ダミー。本番の3ステップ表示に合わせる） ---------- */
+const PHASES=["被らないテーマを選んでいます","問題とヒントを作っています","答えと解説を検算しています"];
 let generating=false;
 $("#genBtn").onclick=()=>{
-  if(generating)return;generating=true;
+  if(generating)return;generating=true;$("#genBtn").disabled=true;
   const ov=$("#overlay");ov.classList.add("show");ov.setAttribute("aria-hidden","false");
   const dots=$$("#genDots i");let p=0;
   const tick=()=>{
@@ -607,100 +721,198 @@ $("#genBtn").onclick=()=>{
     p++;
   };
   tick();
-  const iv=setInterval(()=>{if(p<PHASES.length)tick();},340);
+  const iv=setInterval(()=>{if(p<PHASES.length)tick();},380);
   setTimeout(()=>{
     clearInterval(iv);
     ov.classList.remove("show");ov.setAttribute("aria-hidden","true");
-    generating=false;showResults();
-  },340*PHASES.length+180);
+    generating=false;$("#genBtn").disabled=false;showResults();
+  },380*PHASES.length+200);
 };
 
+/* ---------- 結果（複数回生成は蓄積。本番同様） ---------- */
+let copyTarget=null;
+function cardTexts(card){
+  const t=s=>(card.querySelector(s).innerText||card.querySelector(s).textContent).trim();
+  return{title:t(".card-title"),q:t(".q"),hint:t(".ht"),hintOn:!card.querySelector(".hint-row").classList.contains("off"),
+         a:t(".a"),how:t(".how"),tag:card.dataset.tag};
+}
+function qText(c){return "【プラス1問】"+c.title+"\n"+c.q+(c.hintOn?"\n（ヒント："+c.hint+"）":"");}
 function showResults(){
   const byType=state.type==="mixed"?POOL:POOL.filter(p=>p.type===state.type);
   const avail=byType.filter(p=>!state.ng.includes(p.tag));
   const fallback=avail.length===0;
-  const list=(fallback?byType:avail).slice(0,state.count);
-  state.shown=list;state.picked=new Set(list.map((_,i)=>i));
-  const box=$("#cards");box.innerHTML="";
+  const src=fallback?byType:avail;
+  const unitKey=state.unit.replace(/・.*/,"");
+  const sorted=[...src].sort((a,b)=>{
+    const hit=p=>(p.cat.includes(unitKey)||p.tag.includes(unitKey)||unitKey.includes(p.tag))?0:1;
+    return hit(a)-hit(b);
+  });
+  const list=sorted.slice(0,state.count);
+  state.runSeq++;
+  const box=$("#cards");
+  const head=document.createElement("p");head.className="run-head";
+  head.textContent=state.runSeq+"回目の生成："+list.length+"問（タイトル・問題・ヒント・答え・解説はタップして編集できます）";
+  box.appendChild(head);
   list.forEach((p,i)=>{
     const card=document.createElement("article");
-    card.className="glass card picked";
+    card.className="glass card picked";card.dataset.tag=p.tag;
     card.innerHTML=`
       <div class="card-top">
-        <span class="qnum">Q${i+1}</span>
+        <span class="qnum">Q${i+1}</span><span class="badge"></span><span class="edit-mark" title="タップして編集できます">✎</span>
         <button type="button" class="pick" aria-label="PDFに入れる" aria-pressed="true">
           <svg viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg>
         </button>
       </div>
-      <p class="q"></p>
+      <h3 class="card-title" contenteditable="true" aria-label="タイトル（編集可）"></h3>
+      <p class="q" contenteditable="true" aria-label="問題文（編集可）"></p>
+      <div class="hint-row">
+        <span class="hint-label">💡 ヒント</span>
+        <span class="ht" contenteditable="true" aria-label="ヒント（編集可）"></span>
+        <button type="button" class="switch hint-sw on" role="switch" aria-checked="true" aria-label="ヒントを付ける"></button>
+      </div>
       <div class="ans"><div class="ans-in">
-        <p class="a"></p><p class="how"></p>
+        <p class="ans-label">答え</p>
+        <p class="a" contenteditable="true" aria-label="答え（編集可）"></p>
+        <p class="ans-label ans-label2">解き方・ひらめきのポイント</p>
+        <p class="how" contenteditable="true" aria-label="解説（編集可）"></p>
       </div></div>
       <div class="card-actions">
-        <button type="button" class="act ans-btn">答え</button>
+        <button type="button" class="act ans-btn on">閉じる</button>
         <button type="button" class="act copy-btn">コピー</button>
-        <button type="button" class="act warn ng-btn">除外</button>
+        <button type="button" class="act warn ng-btn">次回から除外</button>
       </div>`;
+    card.querySelector(".badge").textContent=p.cat;
+    card.querySelector(".card-title").textContent=p.title;
     card.querySelector(".q").textContent=p.q;
+    card.querySelector(".ht").textContent=p.hint;
     card.querySelector(".a").textContent=p.a;
     card.querySelector(".how").textContent=p.how;
     const pick=card.querySelector(".pick");
     pick.onclick=()=>{
       const on=card.classList.toggle("picked");
-      pick.setAttribute("aria-pressed",on);
-      on?state.picked.add(i):state.picked.delete(i);
-      syncPick();
+      pick.setAttribute("aria-pressed",on);syncPick();
+    };
+    const hintSw=card.querySelector(".hint-sw"),hintRow=card.querySelector(".hint-row");
+    hintSw.onclick=()=>{
+      const on=hintSw.classList.toggle("on");
+      hintSw.setAttribute("aria-checked",on);
+      hintRow.classList.toggle("off",!on);
+      toast(on?"ヒントを付けます":"ヒントを付けません");
     };
     const ans=card.querySelector(".ans"),ansBtn=card.querySelector(".ans-btn");
+    ans.addEventListener("input",()=>{if(ansBtn.classList.contains("on"))ans.style.maxHeight=ans.scrollHeight+"px";});
     ansBtn.onclick=()=>{
       const open=ansBtn.classList.toggle("on");
       ansBtn.textContent=open?"閉じる":"答え";
       ans.style.maxHeight=open?ans.scrollHeight+"px":"0";
     };
-    card.querySelector(".copy-btn").onclick=async()=>{
-      const text=p.q+"\n答え："+p.a+"\n"+p.how;
-      try{await navigator.clipboard.writeText(text);toast("コピーしました");}
-      catch{
-        const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
-        ta.select();const ok=document.execCommand("copy");ta.remove();
-        toast(ok?"コピーしました":"コピーできませんでした");
-      }
+    card.querySelector(".copy-btn").onclick=()=>{
+      copyTarget=card;
+      const sh=$("#copySheet");sh.classList.add("show");sh.setAttribute("aria-hidden","false");
     };
     const ngBtn=card.querySelector(".ng-btn");
     ngBtn.dataset.tag=p.tag;
-    if(state.ng.includes(p.tag)){ngBtn.classList.add("on");ngBtn.textContent="除外済み";}
-    ngBtn.setAttribute("aria-pressed",state.ng.includes(p.tag));
     ngBtn.onclick=()=>{
       if(state.ng.includes(p.tag)){
-        state.ng=state.ng.filter(t=>t!==p.tag);renderNg();toast("除外から外しました");
+        state.ng=state.ng.filter(t=>t!==p.tag);renderNg();
+        toast("「"+p.tag+"」の除外登録を解除しました");
       }else{
-        card.classList.remove("picked");state.picked.delete(i);
-        pick.setAttribute("aria-pressed","false");syncPick();addNg(p.tag);
+        addNg(p.tag); /* 本番同様、PDF選択は外さない */
       }
     };
     box.appendChild(card);
-    requestAnimationFrame(()=>setTimeout(()=>card.classList.add("in"),45*i+20));
+    /* 本番は答え・解説が最初から開いている */
+    requestAnimationFrame(()=>{
+      ans.style.maxHeight=ans.scrollHeight+"px";
+      setTimeout(()=>card.classList.add("in"),45*i+20);
+    });
   });
   $("#results").style.display="block";
-  syncPick();
-  setTimeout(()=>$("#results").scrollIntoView({behavior:"smooth",block:"start"}),120);
+  renderNg();syncPick();
+  setTimeout(()=>head.scrollIntoView({behavior:"smooth",block:"start"}),120);
   toast(fallback?"除外に一致したため全候補から表示":list.length<state.count?`モック候補は${list.length}問まで`:`${list.length}問できました`);
 }
+/* コピーシート（本番の4種） */
+$$("#copySheet [data-copy]").forEach(b=>b.onclick=()=>{
+  const sh=$("#copySheet");sh.classList.remove("show");sh.setAttribute("aria-hidden","true");
+  if(!copyTarget||b.dataset.copy==="cancel")return;
+  const c=cardTexts(copyTarget),kind=b.dataset.copy;
+  if(kind==="adopt"){
+    const was=state.ng.includes(c.tag);
+    if(!was){state.ng.push(c.tag);renderNg();}
+    copyText(qText(c),"問題"+(c.hintOn?"＋ヒント":"")+"をコピーし、出題済みに登録しました",
+      was?null:()=>{state.ng=state.ng.filter(t=>t!==c.tag);renderNg();});
+  }else if(kind==="q"){
+    copyText(qText(c),"問題"+(c.hintOn?"＋ヒント":"のみ")+"をコピーしました");
+  }else if(kind==="a"){
+    copyText("【答え】"+c.a.replace(/^答え[:：]\s*/,"")+"\n【解説】\n"+c.how,"答え＋解説をコピーしました");
+  }else if(kind==="all"){
+    copyText(qText(c)+"\n\n【答え】"+c.a.replace(/^答え[:：]\s*/,"")+"\n【解説】\n"+c.how,"問題から解説まで一括コピーしました");
+  }
+});
+$("#copySheet").addEventListener("click",e=>{if(e.target.id==="copySheet"){e.target.classList.remove("show");e.target.setAttribute("aria-hidden","true");}});
+
 function syncPick(){
-  $("#pickInfo").textContent=state.picked.size+"問をPDFへ";
-  $("#pdfBtn").disabled=state.picked.size===0;
-  $("#pdfBtn").textContent=state.picked.size?`PDFにする（${state.picked.size}問）`:"PDFにする";
+  const n=$$(".card.picked").length;
+  $("#pickInfo").textContent="選択中："+n+"問";
+  $("#pdfBtn").disabled=n===0;
+  $("#pdfBtn").textContent=n?`PDFにする（${n}問）`:"PDFにする";
 }
-$("#pickAll").onclick=()=>{$$(".card").forEach((c,i)=>{c.classList.add("picked");c.querySelector(".pick").setAttribute("aria-pressed","true");state.picked.add(i);});syncPick();};
-$("#pickNone").onclick=()=>{$$(".card").forEach(c=>{c.classList.remove("picked");c.querySelector(".pick").setAttribute("aria-pressed","false");});state.picked.clear();syncPick();};
-$("#clearRes").onclick=()=>{$("#results").style.display="none";$("#cards").innerHTML="";state.picked.clear();state.shown=[];syncPick();window.scrollTo({top:0,behavior:"smooth"});};
+$("#pickAll").onclick=()=>{$$(".card").forEach(c=>{c.classList.add("picked");c.querySelector(".pick").setAttribute("aria-pressed","true");});syncPick();};
+$("#pickNone").onclick=()=>{$$(".card").forEach(c=>{c.classList.remove("picked");c.querySelector(".pick").setAttribute("aria-pressed","false");});syncPick();};
+$("#clearRes").onclick=()=>{
+  $("#results").style.display="none";$("#cards").innerHTML="";state.runSeq=0;copyTarget=null;syncPick();
+  window.scrollTo({top:0,behavior:"smooth"});toast("結果をすべて消しました");
+};
+function setAllAns(open){
+  $$(".card").forEach(c=>{
+    const ans=c.querySelector(".ans"),btn=c.querySelector(".ans-btn");
+    btn.classList.toggle("on",open);btn.textContent=open?"閉じる":"答え";
+    ans.style.maxHeight=open?ans.scrollHeight+"px":"0";
+  });
+}
+$("#openAll").onclick=()=>setAllAns(true);
+$("#closeAll").onclick=()=>setAllAns(false);
 $("#ansSwitch").onclick=e=>{
   const on=e.currentTarget.classList.toggle("on");
   e.currentTarget.setAttribute("aria-checked",on);
 };
-$("#pdfBtn").onclick=()=>toast("モックのためPDFは作りません");
+/* PDFはダミープレビュー（本番: B5・逆さ答え・解答ページ・共有/保存） */
+$("#pdfBtn").onclick=()=>{
+  const cards=$$(".card.picked");
+  if(!cards.length){toast("PDFに入れる問題が選択されていません");return;}
+  const items=cards.map(cardTexts);
+  const esc=s=>s.replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+  let html="";
+  for(let i=0;i<items.length;i+=4){
+    const page=items.slice(i,i+4);
+    html+='<div class="sheet-page"><h3>計算力チェック</h3>'
+      +page.map((c,j)=>'<div class="pi">('+(i+j+1)+') '+esc(c.q)+(c.hintOn?'<div class="ph">💡 ヒント：'+esc(c.hint)+'</div>':"")+'</div>').join("")
+      +'<div class="foot">'+page.map((c,j)=>"("+(i+j+1)+") "+esc(c.a.replace(/^答え[:：]\s*/,""))).join("　")+'</div></div>';
+  }
+  if($("#ansSwitch").classList.contains("on")){
+    for(let i=0;i<items.length;i+=2){
+      const page=items.slice(i,i+2);
+      html+='<div class="sheet-page"><h3>解答・解説</h3>'
+        +page.map((c,j)=>'<div class="pi">('+(i+j+1)+') 答え：'+esc(c.a.replace(/^答え[:：]\s*/,""))+'<div class="ph">'+esc(c.how)+'</div></div>').join("")
+        +'</div>';
+    }
+  }
+  $("#pdfPages").innerHTML=html+'<p style="font-size:13px;color:var(--sub);text-align:center;margin-bottom:12px">モックのため実PDFは作りません（本番はB5で共有・保存できます）</p>';
+  const sh=$("#pdfSheet");sh.classList.add("show");sh.setAttribute("aria-hidden","false");
+};
+$("#pdfClose").onclick=()=>{const sh=$("#pdfSheet");sh.classList.remove("show");sh.setAttribute("aria-hidden","true");};
+$("#pdfSheet").addEventListener("click",e=>{if(e.target.id==="pdfSheet")$("#pdfClose").click();});
 
-renderUnits();setCount(5);renderNg();
+document.addEventListener("keydown",e=>{
+  if(e.key!=="Escape")return;
+  ["#copySheet","#pdfSheet"].forEach(sel=>{const el=$(sel);el.classList.remove("show");el.setAttribute("aria-hidden","true");});
+});
+window.addEventListener("resize",()=>{
+  $$(".expand").forEach(refreshExpand);
+  $$(".card").forEach(c=>{const b=c.querySelector(".ans-btn"),a=c.querySelector(".ans");if(b.classList.contains("on"))a.style.maxHeight=a.scrollHeight+"px";});
+});
+renderUnits();setCount(5);renderNg();syncReq();
 </script>
 </body>
 </html>
