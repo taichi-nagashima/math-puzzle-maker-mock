@@ -8,8 +8,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ひらめき数学">
-<link rel="icon" href="favicon-32.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
@@ -17,15 +19,15 @@
   --glass-soft:linear-gradient(145deg,rgba(30,42,96,.36),rgba(18,26,66,.24));
   --edge:rgba(255,255,255,.38);
   --ink:#fff; --sub:rgba(255,255,255,.82); --faint:rgba(255,255,255,.66);
-  --spring:cubic-bezier(.34,1.4,.4,1);
-  --ease:cubic-bezier(.32,.72,.24,1);
+  --spring:cubic-bezier(.18,1.15,.32,1);
+  --ease:cubic-bezier(.22,1,.36,1);
 }
 html{scroll-behavior:smooth}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
   color:var(--ink); min-height:100dvh; overflow-x:hidden;
   background:linear-gradient(165deg,#10173f 0%,#1b2a66 46%,#123a5e 100%);
-  background-attachment:fixed;
+  
 }
 /* ---- 光のオーブ ---- */
 .orbs{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
@@ -50,37 +52,37 @@ main{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:calc(20px
   box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),0 24px 48px rgba(8,10,40,.28);
 }
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
-button:active{transform:scale(.965)}
+button:where(:not(:disabled)):active{transform:scale(.955);transition-duration:.08s;transition-timing-function:ease-out}
 .row:active{transform:none;background:rgba(255,255,255,.08)}
 .switch:active{transform:none}
-button{transition:transform .35s var(--spring)}
+button{transition:transform .32s var(--spring)}
 
 /* ---- ヘッダー ---- */
 .eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--sub)}
-h1{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.12;margin-top:6px;
+h1{font-size:clamp(30px,8.5vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.12;margin-top:6px;
   text-shadow:0 2px 24px rgba(10,10,50,.35)}
 h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
 
 /* ---- セクションラベル ---- */
-.label{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--sub);margin:34px 4px 12px;
+.label{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--sub);margin:24px 4px 11px;
   display:flex;align-items:center;gap:10px}
 
 
 /* ---- タイプ ---- */
-.types{display:flex;gap:10px}
+.types{display:flex;gap:8px}
 .type{
-  flex:1;border-radius:26px;padding:20px 6px 16px;text-align:center;position:relative;
-  transition:flex .55s var(--spring),background .4s,box-shadow .4s,transform .35s var(--spring);
+  flex:1;min-width:0;border-radius:26px;padding:18px 4px 15px;text-align:center;position:relative;
+  transition:flex .46s cubic-bezier(.22,1.16,.36,1),background .3s var(--ease),box-shadow .32s var(--ease),transform .32s var(--spring),opacity .3s var(--ease);
   background:var(--glass-soft);
   -webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);
   border:1px solid rgba(255,255,255,.26);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 16px 32px rgba(8,10,40,.22);
 }
-.type svg{width:30px;height:30px;stroke:rgba(255,255,255,.85);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.type .t{font-size:17px;font-weight:700;margin-top:9px;white-space:nowrap}
+.type svg{width:30px;height:30px;transition:transform .6s var(--spring);stroke:rgba(255,255,255,.85);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.type .t{font-size:16px;font-weight:700;margin-top:8px;white-space:nowrap;transition:transform .38s var(--spring)}
 .type .s{font-size:11px;color:var(--sub);margin-top:3px;white-space:nowrap}
 .type.on{
-  flex:1.45;
+  flex:1.85;
   background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,255,255,.72));
   color:#16205c;border-color:rgba(255,255,255,.9);
   box-shadow:inset 0 1px 0 #fff,0 22px 44px rgba(8,10,40,.34),0 0 0 1px rgba(255,255,255,.5);
@@ -111,7 +113,7 @@ h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
 .unit-group{flex:0 0 auto;align-self:center;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--faint);padding:0 2px 0 8px}
 
 /* ---- 問題数 ---- */
-.count-panel{border-radius:32px;padding:26px 22px 22px;text-align:center}
+.count-panel{border-radius:32px;padding:24px 16px 20px;text-align:center}
 .count-row{display:flex;align-items:center;justify-content:space-between}
 .stepper{
   width:58px;height:58px;border-radius:50%;font-size:28px;font-weight:300;line-height:1;
@@ -122,7 +124,7 @@ h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 24px rgba(8,10,40,.22);
 }
 .stepper:disabled{opacity:.32}
-.big-num{height:88px;overflow:hidden;display:flex;align-items:flex-start;justify-content:center}
+.big-num{height:88px;overflow:hidden;display:flex;align-items:flex-start;justify-content:center;mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
 .big-num .roll{display:flex;flex-direction:column;transition:transform .42s var(--ease)}
 .big-num .roll span{height:88px;line-height:88px;font-size:80px;font-weight:800;letter-spacing:-.04em;
   font-variant-numeric:tabular-nums;text-shadow:0 6px 34px rgba(10,10,50,.4)}
@@ -167,7 +169,6 @@ h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
 .chip{border-radius:999px;padding:10px 15px;min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;color:rgba(255,255,255,.9);
   background:var(--glass-soft);border:1px solid rgba(255,255,255,.28);
-  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.42);transition:all .35s var(--spring)}
 .chip.on{background:linear-gradient(150deg,#fff,rgba(255,255,255,.78));color:#16205c;
   box-shadow:0 10px 22px rgba(8,10,40,.28)}
@@ -208,14 +209,15 @@ h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
 /* ---- 生成中 ---- */
 .overlay{
   position:fixed;inset:0;z-index:40;display:grid;place-items:center;
-  background:rgba(10,13,46,.34);
-  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
-  opacity:0;pointer-events:none;transition:opacity .45s var(--ease);
+  pointer-events:none;
 }
-.overlay.show{opacity:1;pointer-events:auto}
-.gen-card{border-radius:36px;padding:42px 44px 36px;text-align:center;transform:scale(.9);
-  transition:transform .55s var(--spring)}
-.overlay.show .gen-card{transform:scale(1)}
+.overlay::before{content:"";position:absolute;inset:0;background:rgba(10,13,46,.34);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  opacity:0;transition:opacity .4s var(--ease)}
+.overlay.show{pointer-events:auto}
+.overlay.show::before{opacity:1}
+.overlay .gen-card{position:relative}
+.gen-card{border-radius:36px;padding:38px 26px 32px;text-align:center}
 .pulse-orb{
   width:92px;height:92px;margin:0 auto;border-radius:50%;position:relative;
   background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(125,211,252,.8) 45%,rgba(59,91,219,.7) 82%);
@@ -223,7 +225,7 @@ h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
   animation:pulse 1.7s ease-in-out infinite;
 }
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
-.gen-phase{font-size:19px;font-weight:700;margin-top:26px;min-height:27px}
+.gen-phase{font-size:17px;white-space:nowrap;font-weight:700;margin-top:26px;min-height:27px}
 .gen-dots{display:flex;gap:7px;justify-content:center;margin-top:16px}
 .gen-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);transition:all .4s}
 .gen-dots i.on{background:#fff;box-shadow:0 0 12px rgba(255,255,255,.9);transform:scale(1.35)}
@@ -235,8 +237,8 @@ h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
 .res-head span{font-size:14px;color:var(--sub);font-weight:600}
 .card{
   border-radius:28px;padding:22px;margin-bottom:14px;position:relative;
-  opacity:0;transform:translateY(26px) scale(.97);
-  transition:opacity .65s var(--ease),transform .65s var(--spring),box-shadow .4s;
+  opacity:0;transform:translateY(22px) scale(.97);
+  transition:opacity .45s var(--ease),transform .5s var(--spring),box-shadow .35s;
 }
 .card.in{opacity:1;transform:none}
 .card.picked{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 24px 48px rgba(8,10,40,.3),0 0 0 2px rgba(255,255,255,.85)}
@@ -258,10 +260,9 @@ h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .ans .a{font-size:19px;font-weight:800;color:#a7f3d0}
 .ans .how{font-size:14px;line-height:1.7;color:rgba(255,255,255,.85);margin-top:7px}
-.card-actions{display:flex;gap:9px;margin-top:18px}
-.act{flex:1;border-radius:999px;padding:12px 4px;min-height:44px;font-size:14px;font-weight:700;white-space:nowrap;
+.card-actions{display:flex;gap:7px;margin-top:10px}
+.act{flex:1 1 auto;border-radius:999px;padding:11px 8px;min-height:44px;font-size:12.5px;font-weight:700;white-space:nowrap;
   background:var(--glass-soft);border:1px solid rgba(255,255,255,.3);
-  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.45);transition:all .35s var(--spring)}
 .act.on{background:linear-gradient(150deg,#fff,rgba(255,255,255,.8));color:#16205c}
 .act.warn.on{background:rgba(244,114,182,.3);color:#fff;border-color:rgba(249,168,212,.6)}
@@ -289,7 +290,7 @@ h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
 
 /* ---- トースト ---- */
 .toast{
-  position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));z-index:50;
+  position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom));z-index:50;
   transform:translate(-50%,24px) scale(.92);opacity:0;pointer-events:none;
   display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:26px;
   font-size:15px;font-weight:700;max-width:calc(100vw - 40px);line-height:1.45;
@@ -314,21 +315,21 @@ h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
 .card-title{font-size:19px;font-weight:800;line-height:1.4;margin-top:14px}
 [contenteditable]{border-radius:10px;outline:none}
 [contenteditable]:focus{background:rgba(255,255,255,.1);box-shadow:0 0 0 2px rgba(255,255,255,.35)}
-.hint-row{display:flex;align-items:center;gap:10px;margin-top:14px;padding:13px 15px;border-radius:18px;background:rgba(251,191,36,.14);border:1px solid rgba(252,211,77,.35);font-size:14px;line-height:1.6}
-.hint-row .ht{flex:1;min-width:0}
+.hint-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:14px;padding:12px 14px;border-radius:18px;background:rgba(251,191,36,.14);border:1px solid rgba(252,211,77,.35);font-size:14px;line-height:1.6}
+.hint-row .ht{order:3;flex:1 0 100%;min-width:0}
 .hint-row.off .ht{opacity:.35;text-decoration:line-through}
-.hint-sw{width:46px;height:28px}
+.hint-sw{width:46px;height:28px;order:2;margin-left:auto}
 .hint-sw::after{width:22px;height:22px}
 .hint-sw.on::after{transform:translateX(18px)}
 .ans .a,.ans .how,.q,.ht,.card-title{white-space:pre-wrap;overflow-wrap:anywhere}
 .ans-label{font-size:12px;font-weight:700;color:rgba(255,255,255,.7);margin-bottom:4px}
 .ans-label2{margin-top:12px}
-.hint-label{font-size:12px;font-weight:800;color:#fcd34d;white-space:nowrap}
+.hint-label{order:1;font-size:12px;font-weight:800;color:#fcd34d;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}.hint-label svg{width:15px;height:15px;stroke:#fcd34d;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .edit-mark{font-size:12px;color:var(--faint)}
 .unit:disabled{opacity:.75}
 .gen:disabled{opacity:.6}
 .seg-sub{display:flex;margin-top:8px}
-.seg-sub span{flex:1;text-align:center;font-size:11px;color:var(--faint)}
+.seg-sub span{flex:1;text-align:center;font-size:10.5px;letter-spacing:-.02em;white-space:nowrap;color:var(--faint)}
 .gen-card{max-width:calc(100vw - 40px)}
 .sheet-wrap{position:fixed;inset:0;z-index:60;display:grid;align-items:end;justify-items:center;background:rgba(8,11,40,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s}
 .sheet-wrap.show{opacity:1;pointer-events:auto}
@@ -359,12 +360,62 @@ h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
   .orb{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important}
+  .orb,.pulse-orb,.pulse-orb::after{animation:none!important}
   html{scroll-behavior:auto}
 }
+
+/* ---- 動きの革新（カード展開モーフィング／共有要素感／スプリング） ---- */
+.type:not(.on){opacity:.72}
+.type:not(.on) .s{opacity:.55;transform:scale(.92)}
+.type .s{transition:all .5s var(--spring)}
+.type.on svg{transform:scale(1.2) translateY(-1px)}
+.type.on .t{transform:scale(1.14)}
+.unit{animation:unitIn .38s cubic-bezier(.2,1.12,.32,1) backwards}
+@keyframes unitIn{from{opacity:0;transform:translateY(10px) scale(.94)}}
+.unit:not(.on){opacity:.78}
+.big-num .roll{transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.seg .thumb{transition:transform .36s cubic-bezier(.22,1.08,.36,1),opacity .18s ease}
+.card{filter:blur(5px);transform:perspective(900px) translateY(22px) scale(.97) rotateX(4deg);transform-origin:50% 0;
+  transition:opacity .4s var(--ease),transform .48s cubic-bezier(.18,1.12,.32,1),filter .38s var(--ease),box-shadow .32s var(--ease)}
+.card.in{opacity:1;filter:none;transform:none}
+.card.adopted{border-top-color:rgba(110,231,183,.95);box-shadow:inset 0 2px 0 rgba(110,231,183,.55),inset 0 1px 0 rgba(255,255,255,.5),0 24px 48px rgba(8,10,40,.3)}
+.ans-in{animation:ansIn .5s var(--spring) both}
+@keyframes ansIn{from{opacity:0;transform:translateY(-8px) scale(.985)}to{opacity:1}}
+.act.primary{width:100%;margin-top:18px;padding:15px 4px;font-size:15px;color:#141c52;
+  background:linear-gradient(160deg,rgba(255,255,255,.97),rgba(219,234,254,.85));border-color:rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 0 #fff,0 16px 32px rgba(6,8,36,.32)}
+.card-actions{margin-top:10px}
+.pdf-bar{margin-bottom:14px}
+.req-clear:disabled,.ng-reset:disabled{opacity:.35}
+.ht{min-height:1.6em}
+.sheet-page{display:flex;flex-direction:column}
+.sheet-page .foot{margin-top:auto;padding-top:22px;text-align:left}
+.sheet-head{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:20px}
+.sheet-head h3{margin-bottom:0}
+.error-card{border-radius:28px;padding:24px;margin:26px 0 14px}
+.error-card h3{font-size:18px;font-weight:800}
+.error-card p{font-size:14px;line-height:1.7;color:var(--sub);margin-top:9px}
+.error-card details{margin-top:14px;font-size:13px;color:var(--sub)}
+.error-card summary{cursor:pointer;font-weight:600;padding:8px 0}
+.retry-btn{width:100%;margin-top:16px;border-radius:18px;padding:15px;font-size:15px;font-weight:800;color:#141c52;
+  background:linear-gradient(160deg,#fff,rgba(219,234,254,.85));box-shadow:inset 0 1px 0 #fff,0 14px 28px rgba(6,8,36,.32)}
+.toast.warn svg{stroke:#fcd34d}
+
+.orbs{transition:filter .8s var(--ease)}
+body[data-type="word"] .orbs{filter:hue-rotate(52deg) saturate(1.12)}
+body[data-type="mixed"] .orbs{filter:hue-rotate(-38deg) saturate(1.18)}
+.glass{box-shadow:inset 0 1px 0 rgba(255,255,255,.62),inset 1px 0 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.08),0 20px 44px rgba(4,8,32,.34)}
+.pulse-orb::after{content:"";position:absolute;inset:-9px;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,255,255,.85) 86%,transparent 100%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+  animation:spin 2.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.card.picked.adopted{box-shadow:inset 0 2px 0 rgba(110,231,183,.55),inset 0 1px 0 rgba(255,255,255,.5),0 24px 48px rgba(8,10,40,.3),0 0 0 2px rgba(255,255,255,.85)}
 </style>
 </head>
-<body>
+<body data-type="calculation">
 <div class="orbs" aria-hidden="true">
   <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div>
 </div>
@@ -406,9 +457,9 @@ h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
     </div>
     <div class="seg" id="seg" role="radiogroup" aria-label="問題数プリセット">
       <div class="thumb" id="segThumb"></div>
-      <button type="button" data-n="3">3問</button>
-      <button type="button" data-n="5" class="on">5問</button>
-      <button type="button" data-n="10">10問</button>
+      <button type="button" data-n="3" role="radio" aria-checked="false">3問</button>
+      <button type="button" data-n="5" class="on" role="radio" aria-checked="true">5問</button>
+      <button type="button" data-n="10" role="radio" aria-checked="false">10問</button>
     </div>
     <div class="seg-sub"><span>導入・確認用</span><span>おすすめ・小テスト</span><span>演習プリント用</span></div>
   </section>
@@ -422,10 +473,10 @@ h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
         <span class="val" id="reqVal">なし</span>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>
       </button>
-      <div class="expand" id="reqExpand"><div class="expand-in">
-        <input class="field" id="reqInput" aria-label="要望" type="text" placeholder="例：お菓子や部活の話題で、少し優しめで（空欄でOK）" autocomplete="off">
+      <div class="expand" id="reqExpand" inert><div class="expand-in">
+        <input class="field" id="reqInput" aria-label="要望" type="text" placeholder="例：お菓子や部活の話題で、少し優しめで、など（空欄でOK）" autocomplete="off">
         <div class="chips" id="chips"></div>
-        <button type="button" class="req-clear" id="reqClear">要望をクリア</button>
+        <button type="button" class="req-clear" id="reqClear" disabled>要望をクリア</button>
       </div></div>
     </div>
     <div class="row-wrap">
@@ -435,21 +486,20 @@ h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
         <span class="val" id="ngVal">0件</span>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>
       </button>
-      <div class="expand" id="ngExpand"><div class="expand-in">
+      <div class="expand" id="ngExpand" inert><div class="expand-in">
         <div class="tags" id="ngTags"></div>
-        <p class="empty" id="ngEmpty">似た問題は自動で避けます</p>
+        <p class="empty" id="ngEmpty">登録された問題と似たトリックは自動的に除外されます。</p>
         <div class="add-row">
-          <input class="field" id="ngInput" aria-label="除外したいネタ" type="text" placeholder="除外したいネタ" autocomplete="off">
+          <input class="field" id="ngInput" aria-label="除外したいネタ" type="text" placeholder="除外したい過去ネタを入力（Enterキーで追加）" autocomplete="off">
           <button type="button" class="add-btn" id="ngAdd">追加</button>
         </div>
-        <button type="button" class="ng-reset" id="ngReset">初期状態に戻す</button>
+        <button type="button" class="ng-reset" id="ngReset" disabled>初期状態に戻す</button>
       </div></div>
     </div>
   </section>
 
   <section id="results" aria-label="結果">
-    <div class="res-head"><h2>できました</h2><span id="pickInfo"></span></div>
-    <div id="cards"></div>
+    <div class="res-head" id="resHead"><h2>できました</h2><span id="pickInfo"></span></div>
     <section class="glass pdf-bar">
       <div class="pdf-row">
         <div>解答ページ<div class="sub">解説つきで入れる</div></div>
@@ -472,6 +522,7 @@ h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
       </div>
       <button type="button" class="pdf-btn" id="pdfBtn">PDFにする</button>
     </section>
+    <div id="cards"></div>
   </section>
 </main>
 
@@ -482,31 +533,31 @@ h1 .thin{font-weight:300;color:rgba(255,255,255,.85)}
   </button>
 </div>
 
-<div class="overlay" id="overlay" aria-hidden="true">
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="生成中" aria-hidden="true" inert>
   <div class="glass gen-card">
     <div class="pulse-orb"></div>
-    <p class="gen-phase" id="genPhase">考えています</p>
+    <p class="gen-phase" id="genPhase" aria-live="polite">考えています</p>
     <div class="gen-dots" id="genDots"><i></i><i></i><i></i></div>
-    <p class="gen-key">みほさんのGeminiで考え中…<br>画面を閉じずにお待ちください</p>
+    <p class="gen-key"><span id="genKey">みほさんのGeminiで考え中…</span><br>画面を閉じずにお待ちください<span id="genNote"></span></p>
   </div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite">
+<div class="toast" id="toast" role="status" aria-live="polite" inert>
   <svg viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg><span id="toastMsg"></span><button type="button" class="undo" id="toastUndo" hidden>元に戻す</button>
 </div>
 
-<div class="sheet-wrap" id="copySheet" aria-hidden="true">
-  <div class="glass sheet" role="menu" aria-label="コピー">
-    <button type="button" data-copy="adopt">コピーして採用<small>問題＋ヒントをコピーし、次回から同系統を除外</small></button>
-    <button type="button" data-copy="q">問題のみ<small>タイトル＋問題＋ヒント</small></button>
-    <button type="button" data-copy="a">答え＋解説</button>
-    <button type="button" data-copy="all">問題〜解説を一括</button>
-    <button type="button" class="cancel" data-copy="cancel">キャンセル</button>
+<div class="sheet-wrap" id="copySheet" aria-hidden="true" inert>
+  <div class="glass sheet" role="menu" aria-modal="true" aria-label="コピー">
+    <button type="button" data-copy="adopt" role="menuitem">コピーして採用<small id="adoptSmall">問題＋ヒントをコピーし、次回から同系統を除外</small></button>
+    <button type="button" data-copy="q" role="menuitem">問題のみ<small id="qSmall">タイトル＋問題＋ヒント</small></button>
+    <button type="button" data-copy="a" role="menuitem">答え＋解説</button>
+    <button type="button" data-copy="all" role="menuitem">問題〜解説を一括</button>
+    <button type="button" class="cancel" data-copy="cancel" role="menuitem">キャンセル</button>
   </div>
 </div>
 
-<div class="sheet-wrap" id="pdfSheet" aria-hidden="true">
-  <div class="glass pdf-prev" role="dialog" aria-label="PDFプレビュー">
+<div class="sheet-wrap" id="pdfSheet" aria-hidden="true" inert>
+  <div class="glass pdf-prev" role="dialog" aria-modal="true" aria-label="PDFプレビュー" tabindex="-1">
     <div id="pdfPages"></div>
     <button type="button" class="pdf-btn" id="pdfClose">閉じる</button>
   </div>
@@ -543,41 +594,62 @@ const CHIPS=[
   ["意外なオチ","直感と答えがズレて驚く問題で"]
 ];
 const POOL=[
-  {title:"ツバメはどこまで飛ぶ？",cat:"速さ・往復",q:"列車が時速60kmで走り、ツバメが時速80kmで往復します。2つの駅は50km。列車が着くまでにツバメは何km飛ぶ？",hint:"ツバメの往復を1回ずつ数えなくても、飛んでいる時間だけ分かればよい。",a:"66.7km",how:"列車の時間は50÷60時間。その間ツバメは80×(50÷60)=66.7km。往復を数えなくていい。",type:"word",tag:"速さの往復"},
-  {title:"正負の四則計算",cat:"正の数・負の数",q:"(-3) + 5 × (-2) − (-8) ÷ 4 を計算しなさい。",hint:"かけ算・わり算を先に計算する。",a:"−11",how:"5×(-2)=-10、(-8)÷4=-2。-3-10-(-2)=-11。",type:"calculation",tag:"正負の四則"},
-  {title:"1から100までの和",cat:"計算の工夫・ペア作り",q:"1から100までの和を、10秒で求めるには？",hint:"両端どうしを組にしてみる。",a:"5050",how:"1+100、2+99…と101のペアが50組。101×50=5050。",type:"word",tag:"ペア作り"},
-  {title:"因数分解",cat:"多項式・因数分解",q:"x² − 7x + 12 を因数分解しなさい。",hint:"かけて12、たして−7になる2数を探す。",a:"(x−3)(x−4)",how:"かけて12、たして−7になるのは−3と−4。",type:"calculation",tag:"因数分解"},
-  {title:"どちらでもない人は何人？",cat:"重なり・ベン図",q:"クラス40人中、サッカー部18人、野球部15人、両方7人。どちらでもない人は？",hint:"両方の人は2回数えられている。",a:"14人",how:"18+15−7=26人がどちらか。40−26=14人。重なりを1回引く。",type:"word",tag:"重なり"},
-  {title:"平方根の計算",cat:"平方根",q:"√12 × √3 − √27 を計算しなさい。",hint:"√27は○√3の形に直せる。",a:"6 − 3√3",how:"√12×√3=√36=6。√27=3√3。だから6−3√3。",type:"calculation",tag:"平方根"},
-  {title:"元の数はいくつ？",cat:"逆算",q:"ある数を3倍して5を引くと22。元の数は？",hint:"操作を逆向きにたどる。",a:"9",how:"逆にたどる。(22+5)÷3=9。",type:"word",tag:"逆算"},
-  {title:"一次方程式",cat:"一次方程式",q:"3(x − 2) = 7x + 4 を解きなさい。",hint:"かっこを外して移項する。",a:"x = −2.5",how:"3x−6=7x+4 → −4x=10 → x=−2.5。",type:"calculation",tag:"一次方程式"},
-  {title:"100日後の曜日",cat:"規則性・周期",q:"今日が水曜日のとき、100日後は何曜日？",hint:"曜日は7日周期。100を7で割った余りを見る。",a:"金曜日",how:"100÷7=14あまり2。水曜の2日後は金曜。",type:"word",tag:"周期"},
-  {title:"仮平均で暗算",cat:"仮平均・基準との差",q:"5人の平均が基準60点から +4, −2, +7, −5, +1。平均は？",hint:"ズレだけを合計して5で割る。",a:"61点",how:"ズレの合計は+5。60+5÷5=61点。",type:"word",tag:"仮平均"},
-  {title:"連立方程式",cat:"連立方程式",q:"x + y = 10、x − y = 4 のとき、x と y を求めなさい。",hint:"2つの式をたすと y が消える。",a:"x = 7, y = 3",how:"辺々たして 2x = 14 → x = 7。y = 10 − 7 = 3。",type:"calculation",tag:"連立方程式"},
-  {title:"二次方程式",cat:"二次方程式",q:"x² − 5x + 6 = 0 を解きなさい。",hint:"左辺を因数分解できる。",a:"x = 2, 3",how:"(x−2)(x−3)=0 だから x=2, 3。",type:"calculation",tag:"二次方程式"}
+  {title:"ツバメはどこまで飛ぶ？",cat:"速さ・往復",q:"列車が時速60kmで走り、ツバメが時速80kmで往復します。2つの駅は50km。列車が着くまでにツバメは何km飛ぶ？",hint:"ツバメの往復を1回ずつ数えなくても、飛んでいる時間だけ分かればよい。",a:"66.7km",how:"列車の時間は50÷60時間。その間ツバメは80×(50÷60)=66.7km。往復を数えなくていい。",type:"word",tag:"速さの往復",unit:"割合・速さの落とし穴"},
+  {title:"正負の四則計算",cat:"正の数・負の数",q:"(-3) + 5 × (-2) − (-8) ÷ 4 を計算しなさい。",hint:"かけ算・わり算を先に計算する。",a:"−11",how:"5×(-2)=-10、(-8)÷4=-2。-3-10-(-2)=-11。",type:"calculation",tag:"正負の四則",unit:"正負の四則"},
+  {title:"1から100までの和",cat:"計算の工夫・ペア作り",q:"1から100までの和を、10秒で求めるには？",hint:"両端どうしを組にしてみる。",a:"5050",how:"1+100、2+99…と101のペアが50組。101×50=5050。",type:"word",tag:"ペア作り",unit:"計算の工夫・ペア作り"},
+  {title:"因数分解",cat:"多項式・因数分解",q:"x² − 7x + 12 を因数分解しなさい。",hint:"かけて12、たして−7になる2数を探す。",a:"(x−3)(x−4)",how:"かけて12、たして−7になるのは−3と−4。",type:"calculation",tag:"因数分解",unit:"展開・因数分解"},
+  {title:"どちらでもない人は何人？",cat:"重なり・ベン図",q:"クラス40人中、サッカー部18人、野球部15人、両方7人。どちらでもない人は？",hint:"両方の人は2回数えられている。",a:"14人",how:"18+15−7=26人がどちらか。40−26=14人。重なりを1回引く。",type:"word",tag:"重なり",unit:"重なり・ベン図"},
+  {title:"平方根の計算",cat:"平方根",q:"√12 × √3 − √27 を計算しなさい。",hint:"√27は○√3の形に直せる。",a:"6 − 3√3",how:"√12×√3=√36=6。√27=3√3。だから6−3√3。",type:"calculation",tag:"平方根",unit:"平方根"},
+  {title:"元の数はいくつ？",cat:"逆算",q:"ある数を3倍して5を引くと22。元の数は？",hint:"操作を逆向きにたどる。",a:"9",how:"逆にたどる。(22+5)÷3=9。",type:"word",tag:"逆算",unit:"逆算・ゴールから辿る"},
+  {title:"一次方程式",cat:"一次方程式",q:"3(x − 2) = 7x + 4 を解きなさい。",hint:"かっこを外して移項する。",a:"x = −2.5",how:"3x−6=7x+4 → −4x=10 → x=−2.5。",type:"calculation",tag:"一次方程式",unit:"一次方程式"},
+  {title:"100日後の曜日",cat:"規則性・周期",q:"今日が水曜日のとき、100日後は何曜日？",hint:"曜日は7日周期。100を7で割った余りを見る。",a:"金曜日",how:"100÷7=14あまり2。水曜の2日後は金曜。",type:"word",tag:"周期",unit:"規則性・周期"},
+  {title:"仮平均で暗算",cat:"仮平均・基準との差",q:"5人の平均が基準60点から +4, −2, +7, −5, +1。平均は？",hint:"ズレだけを合計して5で割る。",a:"61点",how:"ズレの合計は+5。60+5÷5=61点。",type:"word",tag:"仮平均",unit:"仮平均・基準との差"},
+  {title:"連立方程式",cat:"連立方程式",q:"x + y = 10、x − y = 4 のとき、x と y を求めなさい。",hint:"2つの式をたすと y が消える。",a:"x = 7, y = 3",how:"辺々たして 2x = 14 → x = 7。y = 10 − 7 = 3。",type:"calculation",tag:"連立方程式",unit:"連立方程式"},
+  {title:"二次方程式",cat:"二次方程式",q:"x² − 5x + 6 = 0 を解きなさい。",hint:"左辺を因数分解できる。",a:"x = 2, 3",how:"(x−2)(x−3)=0 だから x=2, 3。",type:"calculation",tag:"二次方程式",unit:"二次方程式"},
+  {title:"文字式の計算",cat:"文字式",q:"x = −2 のとき、3x² − 5x + 1 の値を求めなさい。",hint:"x²は (−2)² = 4。符号に注意。",a:"23",how:"3×4 − 5×(−2) + 1 = 12 + 10 + 1 = 23。",type:"calculation",tag:"文字式の代入",unit:"文字式"},
+  {title:"式の計算",cat:"式の計算",q:"(4x − 3y) − 2(x − 5y) を計算しなさい。",hint:"かっこの前の −2 を両方にかける。",a:"2x + 7y",how:"4x − 3y − 2x + 10y = 2x + 7y。",type:"calculation",tag:"多項式の加減",unit:"式の計算"},
+  {title:"展開",cat:"多項式・展開",q:"(x + 3)(x − 5) を展開しなさい。",hint:"x の係数は 3 + (−5)、定数項は 3 × (−5)。",a:"x² − 2x − 15",how:"(x+a)(x+b)=x²+(a+b)x+ab。a=3,b=−5 で x²−2x−15。",type:"calculation",tag:"展開",unit:"展開・因数分解"},
+  {title:"正負の四則（累乗）",cat:"正の数・負の数",q:"(−6) ÷ 3 + 2² × (−1) を計算しなさい。",hint:"累乗を先に、次にかけ算・わり算。",a:"−6",how:"(−6)÷3=−2、2²×(−1)=−4。−2+(−4)=−6。",type:"calculation",tag:"正負の四則2",unit:"正負の四則"},
+  {title:"余事象で数える",cat:"余事象・引き算",q:"1から50までの整数のうち、3の倍数でない数は何個？",hint:"3の倍数を数えて全体から引く。",a:"34個",how:"3の倍数は16個（3,6,…,48）。50−16=34個。",type:"word",tag:"余事象",unit:"余事象・引き算"},
+  {title:"書き出しと一般化",cat:"書き出しと一般化",q:"マッチ棒で三角形を横につなげます。1個で3本、2個で5本、3個で7本。10個では何本？",hint:"1個増えるごとに何本増えるか見る。",a:"21本",how:"2本ずつ増える。3+2×9=21本。一般に 2n+1 本。",type:"word",tag:"一般化",unit:"書き出しと一般化"},
+  {title:"ずらして面積",cat:"図形の移動・等積変形",q:"階段状の図形の面積は、でっぱりを端に寄せると長方形になりました。縦4cm・横9cmの長方形と同じ面積なら何cm²？",hint:"寄せても面積は変わらない。",a:"36cm²",how:"等積変形で 4×9=36cm²。",type:"word",tag:"等積変形",unit:"図形の移動・等積変形"},
+  {title:"天秤推理",cat:"つり合い・条件推理",q:"りんご3個とみかん2個で480円、りんご3個とみかん5個で660円。みかん1個はいくら？",hint:"2つの条件の差だけを見る。",a:"60円",how:"差はみかん3個で180円。180÷3=60円。",type:"word",tag:"天秤・差",unit:"つり合い・条件推理"},
+  {title:"往復の平均速度",cat:"割合・速さの落とし穴",q:"行き時速40km、帰り時速60kmで往復しました。平均の速さは時速何km？",hint:"単純平均の50kmではない。時間で考える。",a:"時速48km",how:"片道120kmとすると行き3時間・帰り2時間。240÷5=48km。",type:"word",tag:"平均速度",unit:"割合・速さの落とし穴"},
+  {title:"増えて減ると？",cat:"割合・速さの落とし穴",q:"1000円の品物が20%値上がりし、その後20%値下がりしました。今いくら？",hint:"値下がりの20%は1200円に対する20%。",a:"960円",how:"1000×1.2=1200、1200×0.8=960円。元には戻らない。",type:"word",tag:"増減率",unit:"割合・速さの落とし穴"}
+
 ];
 const NG_KEY="math_puzzle_mock_ng_list"; /* 本番キーと分離（同一オリジンで本番を汚さない） */
 function loadNg(){try{const v=JSON.parse(localStorage.getItem(NG_KEY));return Array.isArray(v)?v:[];}catch{return[];}}
-const state={type:"calculation",unit:"おまかせ",count:5,ng:loadNg(),runSeq:0};
+const state={type:"calculation",unit:"おまかせ",count:5,ng:loadNg(),runSeq:0,qSeq:0};
+const DEMO=new URLSearchParams(location.search).get("demo"); /* ?demo=error / ?demo=quota でエラー状態を確認 */
+const reducedMQ=matchMedia("(prefers-reduced-motion: reduce)");
+const isReduced=()=>reducedMQ.matches;
 
 /* ---------- トースト（元に戻す付き） ---------- */
 let toastTimer;
-function toast(msg,undo){
+function hideToast(){
+  const t=$("#toast"),u=$("#toastUndo");
+  t.classList.remove("show");t.inert=true;u.hidden=true;u.onclick=null;
+}
+function toast(msg,undo,kind){
   $("#toastMsg").textContent=msg;
+  $("#toast").classList.toggle("warn",kind==="warn");
+  $("#toast svg path").setAttribute("d",kind==="warn"?"M12 5v9M12 18.5v.5":"m4.5 12.5 5 5 10-11");
   const u=$("#toastUndo");
   u.hidden=!undo;
-  u.onclick=undo?()=>{undo();$("#toast").classList.remove("show");}:null;
-  const t=$("#toast");t.classList.add("show");
-  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),undo?3600:2200);
+  u.onclick=undo?()=>{const fn=undo;hideToast();fn();}:null;
+  const t=$("#toast");t.inert=false;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(hideToast,3200);
 }
 async function copyText(text,msg,undo){
   try{await navigator.clipboard.writeText(text);}
   catch{
     const ta=document.createElement("textarea");ta.value=text;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);
     ta.select();const ok=document.execCommand("copy");ta.remove();
-    if(!ok){toast("コピーできませんでした");return;}
+    if(!ok){toast("コピーできませんでした",null,"warn");return false;}
   }
   toast(msg,undo);
+  return true;
 }
 
 /* ---------- タイプ・単元（ヒント付き） ---------- */
@@ -595,11 +667,12 @@ function renderUnits(){
       if(on){b.classList.add("on");state.unit=u;$("#unitHint").textContent=hint;}
       b.setAttribute("aria-checked",on);
       b.disabled=state.type==="mixed"; /* 本番はミックス時セレクト無効 */
+      b.style.animationDelay=(isReduced()?0:Math.min(box.querySelectorAll(".unit").length,5)*30)+"ms";
       b.onclick=()=>{
         $$(".unit").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-checked","false")});
         b.classList.add("on");b.setAttribute("aria-checked","true");state.unit=u;
         $("#unitHint").textContent=hint;
-        b.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
+        b.scrollIntoView({behavior:isReduced()?"auto":"smooth",inline:"center",block:"nearest"});
       };
       box.appendChild(b);
     });
@@ -610,7 +683,7 @@ $$(".type").forEach(b=>b.onclick=()=>{
   if(state.type===b.dataset.type)return;
   $$(".type").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-checked","false")});
   b.classList.add("on");b.setAttribute("aria-checked","true");
-  state.type=b.dataset.type;renderUnits();
+  state.type=b.dataset.type;document.body.dataset.type=state.type;renderUnits();
 });
 
 /* ---------- 問題数（本番は3/5/10。モックはステッパーで1〜20も可＝上位互換） ---------- */
@@ -623,9 +696,15 @@ function setCount(n){
   $("#plus").disabled=state.count>=20;
   $("#genN").textContent=state.count+"問";$("#countLive").textContent=state.count+"問";
   const segVals=[3,5,10],idx=segVals.indexOf(state.count);
-  $$("#seg button").forEach(b=>b.classList.toggle("on",+b.dataset.n===state.count));
-  $("#segThumb").style.opacity=idx<0?0:1;
-  if(idx>=0)$("#segThumb").style.transform=`translateX(${idx*100}%)`;
+  $$("#seg button").forEach(b=>{const on=+b.dataset.n===state.count;b.classList.toggle("on",on);b.setAttribute("aria-checked",on);});
+  const th=$("#segThumb");
+  th.style.opacity=idx<0?0:1;
+  if(idx>=0){
+    if(state._segIdx!==undefined&&state._segIdx<0){
+      th.style.transition="none";th.style.transform=`translateX(${idx*100}%)`;void th.offsetWidth;th.style.transition="";
+    }else th.style.transform=`translateX(${idx*100}%)`;
+  }
+  state._segIdx=idx;
 }
 $("#minus").onclick=()=>setCount(state.count-1);
 $("#plus").onclick=()=>setCount(state.count+1);
@@ -637,6 +716,7 @@ function wireRow(rowId,expId){
   row.onclick=()=>{
     const open=row.classList.toggle("open");
     row.setAttribute("aria-expanded",open);
+    exp.inert=!open;
     exp.style.maxHeight=open?exp.scrollHeight+"px":"0";
   };
 }
@@ -647,11 +727,11 @@ function refreshExpand(exp){if(exp.style.maxHeight&&exp.style.maxHeight!=="0px")
 const reqInput=$("#reqInput");
 CHIPS.forEach(([label,phrase])=>{
   const b=document.createElement("button");
-  b.type="button";b.className="chip";b.textContent="＋"+label;b.dataset.phrase=phrase;
+  b.type="button";b.className="chip";b.textContent="＋"+label;b.dataset.phrase=phrase;b.dataset.label=label;b.setAttribute("aria-pressed","false");
   b.onclick=()=>{
     const cur=reqInput.value.trim();
     if(cur.includes(phrase)){
-      reqInput.value=cur.replace(phrase,"").replace(/、、/g,"、").replace(/^、|、$/g,"").trim();
+      reqInput.value=cur.replace(phrase,"").replace(/\s*、\s*、\s*/g,"、").replace(/^、|、$/g,"").trim();
     }else{
       reqInput.value=cur?cur+"、"+phrase:phrase;
     }
@@ -660,16 +740,21 @@ CHIPS.forEach(([label,phrase])=>{
   $("#chips").appendChild(b);
 });
 function syncReq(){
-  $$("#chips .chip").forEach(b=>b.classList.toggle("on",reqInput.value.includes(b.dataset.phrase)));
+  $$("#chips .chip").forEach(b=>{
+    const on=reqInput.value.includes(b.dataset.phrase);
+    b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);
+    b.textContent=(on?"✓":"＋")+b.dataset.label;
+  });
   $("#reqVal").textContent=reqInput.value.trim()||"なし";
+  $("#reqClear").disabled=!reqInput.value;
 }
 reqInput.addEventListener("input",syncReq);
-$("#reqClear").onclick=()=>{if(!reqInput.value.trim())return;reqInput.value="";syncReq();toast("要望をクリアしました");};
+$("#reqClear").onclick=()=>{if(!reqInput.value)return;reqInput.value="";syncReq();toast("要望をクリアしました");};
 
 /* ---------- 除外（保存・リセット・元に戻す） ---------- */
 function saveNg(){try{localStorage.setItem(NG_KEY,JSON.stringify(state.ng));}catch{}}
-function renderNg(){
-  saveNg();
+function renderNg(skipSave){
+  if(!skipSave)saveNg();
   const box=$("#ngTags");box.innerHTML="";
   state.ng.forEach((t,i)=>{
     const d=document.createElement("span");d.className="tag";
@@ -677,25 +762,26 @@ function renderNg(){
     const x=document.createElement("button");x.type="button";x.textContent="×";x.setAttribute("aria-label",t+"を外す");
     x.onclick=()=>{
       state.ng.splice(i,1);renderNg();
-      toast("「"+t+"」を除外から外しました",()=>{if(!state.ng.includes(t))state.ng.push(t);renderNg();});
+      toast("「"+t+"」を除外リストから外しました",()=>{if(!state.ng.includes(t))state.ng.push(t);renderNg();});
     };
     d.appendChild(x);box.appendChild(d);
   });
-  $("#ngEmpty").style.display=state.ng.length?"none":"";
-  $("#ngVal").textContent=state.ng.length+"件を自動除外中";
+  $("#ngVal").textContent=state.ng.length+"件";
+  $("#ngReset").disabled=!state.ng.length;
   refreshExpand($("#ngExpand"));
   $$(".ng-btn").forEach(btn=>{
     const ex=state.ng.includes(btn.dataset.tag);
     btn.classList.toggle("on",ex);
     btn.setAttribute("aria-pressed",ex);
-    btn.textContent=ex?"除外登録済み":"次回から除外";
+    btn.textContent=ex?"除外済み（解除）":"次回から除外";
+    const card=btn.closest(".card");if(card)card.classList.toggle("adopted",ex);
   });
 }
 function addNg(v,quiet){
   v=(v||"").trim();if(!v)return false;
-  if(state.ng.includes(v)){if(!quiet)toast("もう入っています");return false;}
+  if(state.ng.includes(v)){if(!quiet)toast("もう入っています",null,"warn");return false;}
   state.ng.push(v);renderNg();
-  if(!quiet)toast("「"+v+"」を除外に追加しました",()=>{state.ng=state.ng.filter(t=>t!==v);renderNg();});
+  if(!quiet)toast("「"+v+"」を除外リストに追加しました",()=>{state.ng=state.ng.filter(t=>t!==v);renderNg();});
   return true;
 }
 $("#ngAdd").onclick=()=>{addNg($("#ngInput").value);$("#ngInput").value="";};
@@ -703,20 +789,65 @@ $("#ngInput").addEventListener("keydown",e=>{
   if(e.key==="Enter"&&!e.isComposing){e.preventDefault();$("#ngAdd").click();}
 });
 $("#ngReset").onclick=()=>{
-  if(!state.ng.length)return;
+  if(!state.ng.length){toast("除外リストを初期状態（空白）に戻しました");return;}
   const prev=[...state.ng];state.ng=[];renderNg();
   toast("除外リストを初期状態（空白）に戻しました",()=>{state.ng=prev;renderNg();});
 };
 
 /* ---------- 生成（ダミー。本番の3ステップ表示に合わせる） ---------- */
 const PHASES=["被らないテーマを選んでいます","問題とヒントを作っています","答えと解説を検算しています"];
-let generating=false;
+let generating=false,demoFailed=false;
+/* 本番同様、生成中は画面を眠らせない */
+let wakeLock=null;
+async function acquireWakeLock(){try{if("wakeLock" in navigator)wakeLock=await navigator.wakeLock.request("screen");}catch{}}
+function releaseWakeLock(){try{wakeLock&&wakeLock.release();}catch{}wakeLock=null;}
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="visible"&&generating)acquireWakeLock();
+});
+/* 共有要素モーフィング: 生成ピルの位置・大きさから生成カードがFLIP展開する */
+function morphFromGen(){
+  const btn=$("#genBtn"),ov=$("#overlay"),card=ov.querySelector(".gen-card");
+  const from=btn.getBoundingClientRect();
+  ov.inert=false;ov.classList.add("show");ov.setAttribute("aria-hidden","false");
+  if(isReduced())return;
+  btn.style.visibility="hidden";
+  const to=card.getBoundingClientRect();
+  const dx=(from.left+from.width/2)-(to.left+to.width/2);
+  const dy=(from.top+from.height/2)-(to.top+to.height/2);
+  card.animate([
+    {transform:`translate(${dx}px,${dy}px) scale(${from.width/to.width},${from.height/to.height})`,opacity:.9},
+    {transform:"translate(0,0) scale(1,1)",opacity:1}
+  ],{duration:460,easing:"cubic-bezier(.18,1.14,.32,1)"});
+  [...card.children].forEach((el,i)=>el.animate(
+    [{opacity:0,transform:"translateY(8px) scale(.96)"},{opacity:1,transform:"none"}],
+    {duration:280,delay:110+i*35,easing:"cubic-bezier(.22,1,.36,1)",fill:"backwards"}));
+}
+function showErrorCard(kind){
+  $("#results").style.display="block";
+  if(state.runSeq===0){$("#resHead").style.display="none";document.querySelector(".pdf-bar").style.display="none";}
+  const box=$("#cards");
+  const card=document.createElement("article");
+  card.className="glass error-card";
+  const quota=kind==="quota";
+  card.innerHTML=`<h3>${quota?"⚠️ 本日の利用上限に達しました":"⚠️ 問題の生成中に通信エラーが発生しました"}</h3>
+    <p>${quota?"みほさん・たいちさん両方のGeminiの本日分を使い切ってしまいました。日付が変わると、また使えるようになります。":"AIサーバーが一時的に混み合っている可能性があります。数秒待ってから、もう一度お試しください。"}</p>
+    <button type="button" class="retry-btn">🔄 もう一度試す</button>
+    <details><summary>管理者向けのエラー詳細・設定確認</summary>
+    <p>エラー内容：${quota?"本日の利用上限に達しました（モック表示）":"通信エラー（モック表示）"}<br>※何度も発生する場合は、GASのウェブアプリURL設定やデプロイ時のアクセス権限（「全員」）をご確認ください。</p></details>`;
+  card.querySelector(".retry-btn").onclick=()=>{card.remove();$("#genBtn").click();};
+  box.appendChild(card);
+  card.scrollIntoView({behavior:isReduced()?"auto":"smooth",block:"center"});
+}
 $("#genBtn").onclick=()=>{
   if(generating)return;generating=true;$("#genBtn").disabled=true;
-  const ov=$("#overlay");ov.classList.add("show");ov.setAttribute("aria-hidden","false");
+  acquireWakeLock();morphFromGen();
+  if(new URLSearchParams(location.search).get("key")==="MAIN")$("#genKey").textContent="たいちさんのGeminiで考え中…";
+  $("#genNote").innerHTML=state.count>=10?"<br>（"+state.count+"問は1〜2分ほどかかる場合があります）":"";
+  const ov=$("#overlay");setBgInert(true);
   const dots=$$("#genDots i");let p=0;
   const tick=()=>{
-    $("#genPhase").textContent=PHASES[p];
+    const ph=$("#genPhase");ph.textContent=PHASES[p];
+    if(!isReduced())ph.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:240,easing:"cubic-bezier(.22,1,.36,1)"});
     dots.forEach((d,i)=>d.classList.toggle("on",i<=p));
     p++;
   };
@@ -724,8 +855,11 @@ $("#genBtn").onclick=()=>{
   const iv=setInterval(()=>{if(p<PHASES.length)tick();},380);
   setTimeout(()=>{
     clearInterval(iv);
-    ov.classList.remove("show");ov.setAttribute("aria-hidden","true");
-    generating=false;$("#genBtn").disabled=false;showResults();
+    ov.classList.remove("show");ov.setAttribute("aria-hidden","true");ov.inert=true;
+    setBgInert(false);
+    generating=false;$("#genBtn").disabled=false;$("#genBtn").style.visibility="";releaseWakeLock();$("#genBtn").focus({preventScroll:true});
+    if((DEMO==="error"||DEMO==="quota")&&!demoFailed){demoFailed=true;showErrorCard(DEMO);return;}
+    showResults();
   },380*PHASES.length+200);
 };
 
@@ -737,18 +871,42 @@ function cardTexts(card){
          a:t(".a"),how:t(".how"),tag:card.dataset.tag};
 }
 function qText(c){return "【プラス1問】"+c.title+"\n"+c.q+(c.hintOn?"\n（ヒント："+c.hint+"）":"");}
+
+function makeVariant(n){
+  const calc=state.type==="calculation"||(state.type==="mixed"&&n%2===0);
+  if(calc){
+    const kind=n%3;
+    if(kind===0){const a=2+(n%7),b=3+(n%5),c=2+(n%4);
+      return{title:"正負の四則計算（類題）",cat:"正の数・負の数",q:`(-${a}) + ${b} × (-${c}) を計算しなさい。`,hint:"かけ算を先に計算する。",a:String(-a-b*c),how:`${b}×(-${c})=-${b*c}。-${a}-${b*c}=${-a-b*c}。`,type:"calculation",tag:"正負の四則・類題"+n,unit:"正負の四則"};}
+    if(kind===1){const x=2+(n%6),a=2+(n%4),b=1+(n%5),c=a*x+b;
+      return{title:"一次方程式（類題）",cat:"一次方程式",q:`${a}x + ${b} = ${c} を解きなさい。`,hint:"移項して両辺を係数で割る。",a:"x = "+x,how:`${a}x = ${c-b} → x = ${x}。`,type:"calculation",tag:"一次方程式・類題"+n,unit:"一次方程式"};}
+    const r=2+(n%5),t=3+(n%6);
+    return{title:"因数分解（類題）",cat:"多項式・因数分解",q:`x² − ${r+t}x + ${r*t} を因数分解しなさい。`,hint:`かけて${r*t}、たして−${r+t}になる2数を探す。`,a:`(x−${r})(x−${t})`,how:`かけて${r*t}、たして−${r+t}になるのは−${r}と−${t}。`,type:"calculation",tag:"因数分解・類題"+n,unit:"展開・因数分解"};
+  }
+  const kind=n%3;
+  if(kind===0){const m=10*(2+(n%8));
+    return{title:"1から"+m+"までの和",cat:"計算の工夫・ペア作り",q:"1から"+m+"までの和を求めなさい。",hint:"両端どうしを組にしてみる。",a:String(m*(m+1)/2),how:`1+${m}=${m+1}のペアが${m/2}組。${m+1}×${m/2}=${m*(m+1)/2}。`,type:"word",tag:"ペア作り・類題"+n,unit:"計算の工夫・ペア作り"};}
+  if(kind===1){const x=3+(n%9),a=2+(n%4),b=1+(n%6),y=a*x-b;
+    return{title:"元の数はいくつ？（類題）",cat:"逆算",q:`ある数を${a}倍して${b}を引くと${y}。元の数は？`,hint:"操作を逆向きにたどる。",a:String(x),how:`逆にたどる。(${y}+${b})÷${a}=${x}。`,type:"word",tag:"逆算・類題"+n,unit:"逆算・ゴールから辿る"};}
+  const d=30+(n%70),rem=d%7,wd=["日","月","火","水","木","金","土"],ans=wd[(3+rem)%7];
+  return{title:d+"日後の曜日",cat:"規則性・周期",q:"今日が水曜日のとき、"+d+"日後は何曜日？",hint:"曜日は7日周期。"+d+"を7で割った余りを見る。",a:ans+"曜日",how:d+"÷7の余りは"+rem+"。水曜の"+rem+"日後は"+ans+"曜。",type:"word",tag:"周期・類題"+n,unit:"規則性・周期"};
+}
 function showResults(){
   const byType=state.type==="mixed"?POOL:POOL.filter(p=>p.type===state.type);
   const avail=byType.filter(p=>!state.ng.includes(p.tag));
   const fallback=avail.length===0;
   const src=fallback?byType:avail;
-  const unitKey=state.unit.replace(/・.*/,"");
   const sorted=[...src].sort((a,b)=>{
-    const hit=p=>(p.cat.includes(unitKey)||p.tag.includes(unitKey)||unitKey.includes(p.tag))?0:1;
+    const hit=p=>(p.unit===state.unit)?0:1;
     return hit(a)-hit(b);
   });
   const list=sorted.slice(0,state.count);
+  /* 候補が足りない分は数値を変えた類題を生成し、指定問数を必ず満たす */
+  let vSeed=state.runSeq*7+list.length;
+  while(list.length<state.count){list.push(makeVariant(vSeed++));}
   state.runSeq++;
+  $("#resHead").style.display="";document.querySelector(".pdf-bar").style.display="";
+  $$(".error-card").forEach(el=>el.remove());
   const box=$("#cards");
   const head=document.createElement("p");head.className="run-head";
   head.textContent=state.runSeq+"回目の生成："+list.length+"問（タイトル・問題・ヒント・答え・解説はタップして編集できます）";
@@ -758,7 +916,7 @@ function showResults(){
     card.className="glass card picked";card.dataset.tag=p.tag;
     card.innerHTML=`
       <div class="card-top">
-        <span class="qnum">Q${i+1}</span><span class="badge"></span><span class="edit-mark" title="タップして編集できます">✎</span>
+        <span class="qnum">Q${++state.qSeq}</span><span class="badge"></span><span class="edit-mark" title="タップして編集できます"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
         <button type="button" class="pick" aria-label="PDFに入れる" aria-pressed="true">
           <svg viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg>
         </button>
@@ -766,8 +924,8 @@ function showResults(){
       <h3 class="card-title" contenteditable="true" aria-label="タイトル（編集可）"></h3>
       <p class="q" contenteditable="true" aria-label="問題文（編集可）"></p>
       <div class="hint-row">
-        <span class="hint-label">💡 ヒント</span>
-        <span class="ht" contenteditable="true" aria-label="ヒント（編集可）"></span>
+        <span class="hint-label"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1.1 2.1h-4.8c-.1-.9-.4-1.6-1.1-2.1A6 6 0 0 1 12 3Z"/></svg>ヒント</span>
+        <div class="ht" contenteditable="true" aria-label="ヒント（編集可）"></div>
         <button type="button" class="switch hint-sw on" role="switch" aria-checked="true" aria-label="ヒントを付ける"></button>
       </div>
       <div class="ans"><div class="ans-in">
@@ -776,10 +934,11 @@ function showResults(){
         <p class="ans-label ans-label2">解き方・ひらめきのポイント</p>
         <p class="how" contenteditable="true" aria-label="解説（編集可）"></p>
       </div></div>
+      <button type="button" class="act primary adopt-btn">コピーして採用</button>
       <div class="card-actions">
-        <button type="button" class="act ans-btn on">閉じる</button>
+        <button type="button" class="act ans-btn on" aria-expanded="true">解説を隠す</button>
         <button type="button" class="act copy-btn">コピー</button>
-        <button type="button" class="act warn ng-btn">次回から除外</button>
+        <button type="button" class="act warn ng-btn" aria-pressed="false">次回から除外</button>
       </div>`;
     card.querySelector(".badge").textContent=p.cat;
     card.querySelector(".card-title").textContent=p.title;
@@ -803,54 +962,86 @@ function showResults(){
     ans.addEventListener("input",()=>{if(ansBtn.classList.contains("on"))ans.style.maxHeight=ans.scrollHeight+"px";});
     ansBtn.onclick=()=>{
       const open=ansBtn.classList.toggle("on");
-      ansBtn.textContent=open?"閉じる":"答え";
+      ansBtn.textContent=open?"解説を隠す":"答え・解説";
+      ansBtn.setAttribute("aria-expanded",open);
+      ans.inert=!open;
       ans.style.maxHeight=open?ans.scrollHeight+"px":"0";
     };
+    card.querySelector(".adopt-btn").onclick=()=>adoptCopy(card);
     card.querySelector(".copy-btn").onclick=()=>{
       copyTarget=card;
-      const sh=$("#copySheet");sh.classList.add("show");sh.setAttribute("aria-hidden","false");
+      const hintOn=!card.querySelector(".hint-row").classList.contains("off");
+      $("#adoptSmall").textContent=hintOn?"問題＋ヒントをコピーし、次回から同系統を除外":"問題をコピーし、次回から同系統を除外";
+      $("#qSmall").textContent=hintOn?"タイトル＋問題＋ヒント":"タイトル＋問題";
+      openSheet("#copySheet");
     };
     const ngBtn=card.querySelector(".ng-btn");
     ngBtn.dataset.tag=p.tag;
     ngBtn.onclick=()=>{
       if(state.ng.includes(p.tag)){
         state.ng=state.ng.filter(t=>t!==p.tag);renderNg();
-        toast("「"+p.tag+"」の除外登録を解除しました");
+        toast("「"+p.tag+"」の採用（除外登録）を解除しました");
       }else{
-        addNg(p.tag); /* 本番同様、PDF選択は外さない */
+        /* 本番同様、PDF選択は外さない */
+        state.ng.push(p.tag);renderNg();
+        toast("「"+p.tag+"」を出題済みに登録しました",()=>{state.ng=state.ng.filter(t=>t!==p.tag);renderNg();});
       }
     };
     box.appendChild(card);
     /* 本番は答え・解説が最初から開いている */
     requestAnimationFrame(()=>{
       ans.style.maxHeight=ans.scrollHeight+"px";
-      setTimeout(()=>card.classList.add("in"),45*i+20);
+      if(isReduced())card.classList.add("in");else setTimeout(()=>card.classList.add("in"),Math.min(i,4)*50+20);
     });
   });
   $("#results").style.display="block";
   renderNg();syncPick();
-  setTimeout(()=>head.scrollIntoView({behavior:"smooth",block:"start"}),120);
-  toast(fallback?"除外に一致したため全候補から表示":list.length<state.count?`モック候補は${list.length}問まで`:`${list.length}問できました`);
+  setTimeout(()=>(state.runSeq===1?$("#results"):head).scrollIntoView({behavior:isReduced()?"auto":"smooth",block:"start"}),120);
+  toast(fallback?"除外に一致したため全候補から表示しました":`${list.length}問できました`);
+}
+/* コピーして採用（本番プライマリ動作。成功時のみ除外登録、空タグは登録しない） */
+async function adoptCopy(card){
+  const c=cardTexts(card),was=c.tag&&state.ng.includes(c.tag);
+  const ok=await copyText(qText(c),"問題"+(c.hintOn?"＋ヒント":"")+"をコピーし、出題済みに登録しました！",
+    was||!c.tag?null:()=>{state.ng=state.ng.filter(t=>t!==c.tag);renderNg();});
+  if(ok&&c.tag&&!was){state.ng.push(c.tag);renderNg();}
 }
 /* コピーシート（本番の4種） */
+let lastFocus=null;
+function setBgInert(on){
+  [document.querySelector("main"),document.querySelector(".dock")].forEach(el=>{if(el)el.inert=on;});
+}
+function openSheet(sel){
+  lastFocus=document.activeElement;
+  setBgInert(true);
+  const sh=$(sel);sh.inert=false;sh.classList.add("show");sh.setAttribute("aria-hidden","false");
+  if(sel==="#pdfSheet"){
+    const dlg=sh.querySelector(".pdf-prev");dlg.scrollTop=0;dlg.focus({preventScroll:true});
+  }else{
+    const first=sh.querySelector("button");if(first)first.focus();
+  }
+}
+function closeSheet(sel){
+  const sh=$(sel);sh.classList.remove("show");sh.setAttribute("aria-hidden","true");sh.inert=true;
+  setBgInert(false);
+  if(lastFocus&&lastFocus.isConnected)lastFocus.focus();
+  lastFocus=null;
+}
 $$("#copySheet [data-copy]").forEach(b=>b.onclick=()=>{
-  const sh=$("#copySheet");sh.classList.remove("show");sh.setAttribute("aria-hidden","true");
+  closeSheet("#copySheet");
   if(!copyTarget||b.dataset.copy==="cancel")return;
   const c=cardTexts(copyTarget),kind=b.dataset.copy;
   if(kind==="adopt"){
-    const was=state.ng.includes(c.tag);
-    if(!was){state.ng.push(c.tag);renderNg();}
-    copyText(qText(c),"問題"+(c.hintOn?"＋ヒント":"")+"をコピーし、出題済みに登録しました",
-      was?null:()=>{state.ng=state.ng.filter(t=>t!==c.tag);renderNg();});
+    adoptCopy(copyTarget);
   }else if(kind==="q"){
-    copyText(qText(c),"問題"+(c.hintOn?"＋ヒント":"のみ")+"をコピーしました");
+    copyText(qText(c),"問題"+(c.hintOn?"＋ヒント":"のみ")+"をコピーしました！");
   }else if(kind==="a"){
-    copyText("【答え】"+c.a.replace(/^答え[:：]\s*/,"")+"\n【解説】\n"+c.how,"答え＋解説をコピーしました");
+    copyText("【答え】"+c.a+"\n【解説】\n"+c.how,"答え＋解説をコピーしました！");
   }else if(kind==="all"){
-    copyText(qText(c)+"\n\n【答え】"+c.a.replace(/^答え[:：]\s*/,"")+"\n【解説】\n"+c.how,"問題から解説まで一括コピーしました");
+    copyText(qText(c)+"\n\n【答え】"+c.a+"\n【解説】\n"+c.how,"問題から解説まで一括コピーしました！");
   }
 });
-$("#copySheet").addEventListener("click",e=>{if(e.target.id==="copySheet"){e.target.classList.remove("show");e.target.setAttribute("aria-hidden","true");}});
+$("#copySheet").addEventListener("click",e=>{if(e.target.id==="copySheet")closeSheet("#copySheet");});
 
 function syncPick(){
   const n=$$(".card.picked").length;
@@ -861,13 +1052,14 @@ function syncPick(){
 $("#pickAll").onclick=()=>{$$(".card").forEach(c=>{c.classList.add("picked");c.querySelector(".pick").setAttribute("aria-pressed","true");});syncPick();};
 $("#pickNone").onclick=()=>{$$(".card").forEach(c=>{c.classList.remove("picked");c.querySelector(".pick").setAttribute("aria-pressed","false");});syncPick();};
 $("#clearRes").onclick=()=>{
-  $("#results").style.display="none";$("#cards").innerHTML="";state.runSeq=0;copyTarget=null;syncPick();
-  window.scrollTo({top:0,behavior:"smooth"});toast("結果をすべて消しました");
+  $("#results").style.display="none";$("#cards").innerHTML="";state.runSeq=0;state.qSeq=0;copyTarget=null;syncPick();
+  window.scrollTo({top:0,behavior:isReduced()?"auto":"smooth"});toast("結果をすべて消しました");
 };
 function setAllAns(open){
   $$(".card").forEach(c=>{
     const ans=c.querySelector(".ans"),btn=c.querySelector(".ans-btn");
-    btn.classList.toggle("on",open);btn.textContent=open?"閉じる":"答え";
+    btn.classList.toggle("on",open);btn.textContent=open?"解説を隠す":"答え・解説";
+    btn.setAttribute("aria-expanded",open);ans.inert=!open;
     ans.style.maxHeight=open?ans.scrollHeight+"px":"0";
   });
 }
@@ -880,39 +1072,44 @@ $("#ansSwitch").onclick=e=>{
 /* PDFはダミープレビュー（本番: B5・逆さ答え・解答ページ・共有/保存） */
 $("#pdfBtn").onclick=()=>{
   const cards=$$(".card.picked");
-  if(!cards.length){toast("PDFに入れる問題が選択されていません");return;}
+  if(!cards.length){toast("PDFに入れる問題が選択されていません",null,"warn");return;}
   const items=cards.map(cardTexts);
   const esc=s=>s.replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
   let html="";
   for(let i=0;i<items.length;i+=4){
     const page=items.slice(i,i+4);
-    html+='<div class="sheet-page"><h3>計算力チェック</h3>'
-      +page.map((c,j)=>'<div class="pi">('+(i+j+1)+') '+esc(c.q)+(c.hintOn?'<div class="ph">💡 ヒント：'+esc(c.hint)+'</div>':"")+'</div>').join("")
+    html+='<div class="sheet-page"><div class="sheet-head"><svg width="24" height="24" viewBox="0 0 30 30" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="27" fill="none" stroke="#000" stroke-width="2.4"/><path d="M15 2v26M2 15h26" stroke="#000" stroke-width="2"/><text x="8.2" y="12.8" font-size="10" text-anchor="middle" font-family="serif" font-weight="700">+</text><text x="21.8" y="12.8" font-size="10" text-anchor="middle" font-family="serif" font-weight="700">−</text><text x="8.2" y="25.8" font-size="10" text-anchor="middle" font-family="serif" font-weight="700">×</text><text x="21.8" y="25.8" font-size="10" text-anchor="middle" font-family="serif" font-weight="700">÷</text></svg><h3>計算力チェック</h3><svg width="34" height="24" viewBox="0 0 42 30" aria-hidden="true"><circle cx="10" cy="10" r="4.6" fill="#000"/><path d="M2.5 26c0-5 3.4-7.6 7.5-7.6s7.5 2.6 7.5 7.6z" fill="#000"/><circle cx="22" cy="12.5" r="3.8" fill="#000"/><path d="M15.5 26c.3-4 3-6 6.5-6s6.2 2 6.5 6z" fill="#000"/><rect x="29" y="1" width="12" height="12" fill="#000"/><text x="35" y="11.2" font-size="10" text-anchor="middle" fill="#fff" font-family="serif" font-weight="700">?</text></svg></div>'
+      +page.map((c,j)=>'<div class="pi">('+(i+j+1)+') '+esc(c.q)+(c.hintOn&&c.hint?'<div class="ph">💡 ヒント：'+esc(c.hint)+'</div>':"")+'</div>').join("")
       +'<div class="foot">'+page.map((c,j)=>"("+(i+j+1)+") "+esc(c.a.replace(/^答え[:：]\s*/,""))).join("　")+'</div></div>';
   }
   if($("#ansSwitch").classList.contains("on")){
     for(let i=0;i<items.length;i+=2){
       const page=items.slice(i,i+2);
       html+='<div class="sheet-page"><h3>解答・解説</h3>'
-        +page.map((c,j)=>'<div class="pi">('+(i+j+1)+') 答え：'+esc(c.a.replace(/^答え[:：]\s*/,""))+'<div class="ph">'+esc(c.how)+'</div></div>').join("")
+        +page.map((c,j)=>'<div class="pi">('+(i+j+1)+') 答え：'+esc(c.a.replace(/^答え[:：]\s*/,""))+(c.how?'<div class="ph">'+esc(c.how)+'</div>':'')+'</div>').join("")
         +'</div>';
     }
   }
   $("#pdfPages").innerHTML=html+'<p style="font-size:13px;color:var(--sub);text-align:center;margin-bottom:12px">モックのため実PDFは作りません（本番はB5で共有・保存できます）</p>';
-  const sh=$("#pdfSheet");sh.classList.add("show");sh.setAttribute("aria-hidden","false");
+  openSheet("#pdfSheet");
 };
-$("#pdfClose").onclick=()=>{const sh=$("#pdfSheet");sh.classList.remove("show");sh.setAttribute("aria-hidden","true");};
+$("#pdfClose").onclick=()=>closeSheet("#pdfSheet");
 $("#pdfSheet").addEventListener("click",e=>{if(e.target.id==="pdfSheet")$("#pdfClose").click();});
 
 document.addEventListener("keydown",e=>{
   if(e.key!=="Escape")return;
-  ["#copySheet","#pdfSheet"].forEach(sel=>{const el=$(sel);el.classList.remove("show");el.setAttribute("aria-hidden","true");});
+  ["#copySheet","#pdfSheet"].forEach(sel=>{if($(sel).classList.contains("show"))closeSheet(sel);});
 });
 window.addEventListener("resize",()=>{
   $$(".expand").forEach(refreshExpand);
   $$(".card").forEach(c=>{const b=c.querySelector(".ans-btn"),a=c.querySelector(".ans");if(b.classList.contains("on"))a.style.maxHeight=a.scrollHeight+"px";});
 });
-renderUnits();setCount(5);renderNg();syncReq();
+$("#cards").addEventListener("paste",e=>{
+  if(!e.target.closest("[contenteditable]"))return;
+  e.preventDefault();
+  document.execCommand("insertText",false,(e.clipboardData||window.clipboardData).getData("text/plain"));
+});
+renderUnits();setCount(5);renderNg(true);syncReq();
 </script>
 </body>
 </html>
